@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Checkout - Produtos Premium</title>
+    <title>Checkout - Loja de Roupas</title>
     <style>
         /* --- ESTILOS CSS --- */
         body { 
@@ -163,31 +163,26 @@
             <div id="details-dinheiro" class="payment-details"><p>Pagamento apenas na retirada em nossa loja física ou na entrega.</p></div>
         </div>
 
-        <!-- BOTÃO FINALIZAR -->
         <button class="btn-finalizar" onclick="finalizarCompra()">Finalizar Compra</button>
-        
-        <!-- BOTÃO VOLTAR -->
         <button class="link-voltar" onclick="voltarLoja()">← Voltar para a loja</button>
     </div>
 
-    <!-- --- JAVASCRIPT --- -->
     <script>
         // =====================================================================
-        // ⚠️ ATENÇÃO: COLOQUE O NOME DO ARQUIVO DA SUA LOJA AQUI!
-        // Se a sua loja está no arquivo "index.html", deixe como está.
-        // Se o arquivo se chama "loja.html", mude para "loja.html".
+        // ⚠️ AQUI ESTÁ O SEGREDO PARA VOLTAR PARA A LOJA DE ROUPAS
         // =====================================================================
-        const NOME_DA_LOJA = "index.html"; 
+        // Substitua "loja-de-roupas.html" pelo nome EXATO do arquivo da sua loja.
+        // Se o arquivo for "index.html", deixe "index.html".
+        // Se for "roupas.html", coloque "roupas.html".
+        
+        const NOME_DA_LOJA = "loja-de-roupas.html"; 
+        // =====================================================================
 
-        // Função do botão verde
         function finalizarCompra() {
-            // Redireciona IMEDIATAMENTE para a loja
             window.location.href = NOME_DA_LOJA; 
         }
 
-        // Função do link de voltar
         function voltarLoja() {
-            // Redireciona IMEDIATAMENTE para a loja
             window.location.href = NOME_DA_LOJA;
         }
     </script>
