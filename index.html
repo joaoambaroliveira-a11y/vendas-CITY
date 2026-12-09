@@ -6,7 +6,6 @@
   <title>Comprovante de Compra</title>
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; }
-
     body {
       font-family: 'Segoe UI', system-ui, sans-serif;
       background: #f0f2f5;
@@ -16,7 +15,6 @@
       justify-content: center;
       padding: 20px;
     }
-
     .comprovante {
       background: #fff;
       width: 100%;
@@ -24,172 +22,73 @@
       border-radius: 16px;
       box-shadow: 0 10px 40px rgba(0,0,0,0.12);
       overflow: hidden;
-      animation: entrar 0.4s ease;
     }
-
-    @keyframes entrar {
-      from { opacity: 0; transform: translateY(20px); }
-      to   { opacity: 1; transform: translateY(0); }
-    }
-
     .topo {
       background: linear-gradient(135deg, #22c55e, #16a34a);
       color: white;
       text-align: center;
       padding: 28px 20px 24px;
     }
-
     .topo .check {
-      width: 64px;
-      height: 64px;
+      width: 64px; height: 64px;
       background: rgba(255,255,255,0.2);
       border-radius: 50%;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 32px;
-      margin: 0 auto 14px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 32px; margin: 0 auto 14px;
     }
-
-    .topo h1 {
-      font-size: 1.4rem;
-      font-weight: 700;
-      margin-bottom: 4px;
-    }
-
-    .topo p {
-      font-size: 0.9rem;
-      opacity: 0.9;
-    }
-
-    .corpo {
-      padding: 24px;
-    }
-
+    .topo h1 { font-size: 1.4rem; margin-bottom: 4px; }
+    .topo p { font-size: 0.9rem; opacity: 0.9; }
+    .corpo { padding: 24px; }
     .info {
-      display: flex;
-      justify-content: space-between;
-      font-size: 0.85rem;
-      color: #6b7280;
-      margin-bottom: 6px;
+      display: flex; justify-content: space-between;
+      font-size: 0.85rem; color: #6b7280; margin-bottom: 6px;
     }
-
-    .info strong {
-      color: #111;
-    }
-
-    .linha {
-      border: none;
-      border-top: 1px dashed #e5e7eb;
-      margin: 18px 0;
-    }
-
+    .info strong { color: #111; }
+    .linha { border: none; border-top: 1px dashed #e5e7eb; margin: 18px 0; }
     .item {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: 14px;
-      font-size: 0.95rem;
+      display: flex; justify-content: space-between;
+      align-items: center; margin-bottom: 14px; font-size: 0.95rem;
     }
-
-    .item .nome {
-      font-weight: 600;
-      color: #111;
-    }
-
-    .item .qtd {
-      font-size: 0.8rem;
-      color: #6b7280;
-    }
-
-    .item .preco {
-      font-weight: 600;
-      color: #111;
-    }
-
+    .item .nome { font-weight: 600; color: #111; }
+    .item .qtd { font-size: 0.8rem; color: #6b7280; }
+    .item .preco { font-weight: 600; }
     .total {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      font-size: 1.15rem;
-      font-weight: 700;
-      color: #111;
-      margin-top: 4px;
+      display: flex; justify-content: space-between;
+      font-size: 1.15rem; font-weight: 700;
     }
-
-    .total span:last-child {
-      color: #16a34a;
-    }
-
-    .rodape {
-      text-align: center;
-      padding: 0 24px 24px;
-    }
-
-    .rodape p {
-      font-size: 0.8rem;
-      color: #9ca3af;
-      margin-bottom: 16px;
-    }
-
+    .total span:last-child { color: #16a34a; }
+    .rodape { text-align: center; padding: 0 24px 24px; }
+    .rodape p { font-size: 0.8rem; color: #9ca3af; margin-bottom: 16px; }
     .btn {
-      display: block;
-      width: 100%;
-      padding: 14px;
-      border: none;
-      border-radius: 10px;
-      background: #111;
-      color: white;
-      font-size: 1rem;
-      font-weight: 600;
-      cursor: pointer;
-      transition: background 0.2s;
+      display: block; width: 100%; padding: 14px;
+      border: none; border-radius: 10px;
+      background: #111; color: white;
+      font-size: 1rem; font-weight: 600; cursor: pointer;
     }
-
-    .btn:hover {
-      background: #333;
-    }
-
+    .btn:hover { background: #333; }
     .btn-secundario {
-      background: transparent;
-      color: #6b7280;
-      border: 1px solid #e5e7eb;
-      margin-top: 10px;
+      background: transparent; color: #6b7280;
+      border: 1px solid #e5e7eb; margin-top: 10px;
     }
-
-    .btn-secundario:hover {
-      background: #f9fafb;
-    }
+    .btn-secundario:hover { background: #f9fafb; }
   </style>
 </head>
 <body>
 
   <div class="comprovante">
-    <!-- Topo verde de sucesso -->
     <div class="topo">
       <div class="check">✓</div>
       <h1>Compra realizada!</h1>
       <p>Obrigado pela sua compra, Atleta</p>
     </div>
 
-    <!-- Corpo -->
     <div class="corpo">
-      <div class="info">
-        <span>Pedido</span>
-        <strong>#PED-2026-0847</strong>
-      </div>
-      <div class="info">
-        <span>Data</span>
-        <strong>08/12/2026 às 12:10</strong>
-      </div>
-      <div class="info">
-        <span>Cliente</span>
-        <strong>Atleta</strong>
-      </div>
+      <div class="info"><span>Pedido</span><strong>#PED-2026-0847</strong></div>
+      <div class="info"><span>Data</span><strong>09/12/2026 às 09:14</strong></div>
+      <div class="info"><span>Cliente</span><strong>Atleta</strong></div>
 
       <hr class="linha">
 
-      <!-- Itens (exemplo) -->
       <div class="item">
         <div>
           <div class="nome">Nike Air Sport</div>
@@ -206,29 +105,37 @@
         <div class="preco">R$ 249,00</div>
       </div>
 
-      <div class="item">
-        <div>
-          <div class="nome">Moletom Mizuno Pro</div>
-          <div class="qtd">1x</div>
-        </div>
-        <div class="preco">R$ 380,00</div>
-      </div>
-
       <hr class="linha">
 
       <div class="total">
         <span>Total</span>
-        <span>R$ 1.228,00</span>
+        <span>R$ 848,00</span>
       </div>
     </div>
 
-    <!-- Rodapé -->
     <div class="rodape">
       <p>Guarde este comprovante para eventual troca ou garantia.</p>
+
+      <!-- Botão imprimir -->
       <button class="btn" onclick="window.print()">Imprimir Comprovante</button>
-      <button class="btn btn-secundario" onclick="window.location.href='/'">Voltar à Loja</button>
+
+      <!-- Botão voltar à loja -->
+      <button class="btn btn-secundario" onclick="voltarLoja()">
+        Voltar à Loja
+      </button>
     </div>
   </div>
+
+  <script>
+    function voltarLoja() {
+      // Limpa o carrinho (se você usar localStorage)
+      localStorage.removeItem('carrinho');
+
+      // Vai para a página da loja
+      // Troque 'index.html' pelo nome do seu arquivo da loja
+      window.location.href = 'index.html';
+    }
+  </script>
 
 </body>
 </html>
