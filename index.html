@@ -12,6 +12,7 @@
         .header-loja { display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; }
         .header-loja h1 { font-size: 28px; color: #111; font-weight: 900; }
         
+        /* Grid de Produtos */
         .grid-produtos { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 20px; }
         .card-produto { background: #fff; border-radius: 12px; overflow: hidden; box-shadow: 0 4px 10px rgba(0,0,0,0.05); display: flex; flex-direction: column; }
         .card-produto img { width: 100%; height: 220px; object-fit: cover; background-color: #eee; }
@@ -26,16 +27,19 @@
         .carrinho-area h2 { font-size: 20px; margin-bottom: 20px; display: flex; justify-content: space-between; border-bottom: 1px solid #eee; padding-bottom: 10px; }
         .carrinho-vazio { color: #888; text-align: center; font-size: 14px; padding: 20px 0; }
         
+        /* Item no Carrinho */
         .item-carrinho { display: flex; justify-content: space-between; align-items: center; margin-bottom: 15px; font-size: 13px; border-bottom: 1px solid #f9f9f9; padding-bottom: 10px; }
         .item-info { flex: 1; }
         .item-info strong { display: block; margin-bottom: 4px; font-size: 14px;}
         .item-info span { color: #666; font-weight: bold; }
         
+        /* Botões de + e - */
         .controles { display: flex; align-items: center; gap: 8px; border: 1px solid #ddd; padding: 2px 8px; border-radius: 5px; margin: 0 10px; }
         .controles button { background: none; border: none; cursor: pointer; font-size: 16px; color: #666; font-weight: bold; }
         .controles button:hover { color: #111; }
         .remover { color: #ff3333; cursor: pointer; font-weight: bold; font-size: 16px; padding: 5px; border: none; background: none;}
         
+        /* Total e Botão Finalizar */
         .carrinho-total { display: flex; justify-content: space-between; font-weight: bold; font-size: 18px; margin: 20px 0; border-top: 1px solid #eee; padding-top: 15px; }
         .btn-finalizar { display: block; text-align: center; background: #00c853; color: #fff; text-decoration: none; padding: 15px; border-radius: 8px; font-weight: bold; font-size: 16px; transition: 0.3s; width: 100%; border: none; cursor: pointer; }
         .btn-finalizar:hover { background: #00a344; }
@@ -46,6 +50,7 @@
 <body>
 
     <div class="container">
+        <!-- Área dos Produtos -->
         <div class="produtos-area">
             <div class="header-loja">
                 <h1>Produtos Premium</h1>
@@ -53,9 +58,9 @@
             </div>
 
             <div class="grid-produtos">
-                <!-- Produto 1 -->
+                <!-- Tênis 1 -->
                 <div class="card-produto">
-                    <img src="https://imgnike-a.akamaihd.net/1300x1300/02261515.jpg" alt="Nike Air Sport">
+                    <img src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?q=80&w=500&auto=format&fit=crop" alt="Nike Air Sport">
                     <div class="info-produto">
                         <h3>Nike Air Sport</h3>
                         <p class="preco">R$ 599,00</p>
@@ -63,9 +68,9 @@
                     </div>
                 </div>
 
-                <!-- Produto 2 -->
+                <!-- Tênis 2 -->
                 <div class="card-produto">
-                    <img src="https://assets.adidas.com/images/h_840,f_auto,q_auto,fl_lossy,c_fill,g_auto/8d5c5c9c1b8a4e1c8e8baf2e00b2e6d5_9366/Tenis_Ultraboost_Light_Masculino_Verde_ID9681_01_standard.jpg" alt="Adidas Ultraboost">
+                    <img src="https://images.unsplash.com/photo-1608231387042-66d1773070a5?q=80&w=500&auto=format&fit=crop" alt="Adidas Ultraboost">
                     <div class="info-produto">
                         <h3>Adidas Ultraboost</h3>
                         <p class="preco">R$ 749,00</p>
@@ -73,9 +78,9 @@
                     </div>
                 </div>
 
-                <!-- Produto 3 -->
+                <!-- Tênis 3 -->
                 <div class="card-produto">
-                    <img src="https://imgnike-a.akamaihd.net/1300x1300/01517415.jpg" alt="Nike Revolution 6">
+                    <img src="https://images.unsplash.com/photo-1595950653106-6c9ebd614d3a?q=80&w=500&auto=format&fit=crop" alt="Nike Revolution 6">
                     <div class="info-produto">
                         <h3>Nike Revolution 6</h3>
                         <p class="preco">R$ 349,00</p>
@@ -83,9 +88,9 @@
                     </div>
                 </div>
 
-                <!-- Produto 4 -->
+                <!-- Roupa 1 (Camiseta) -->
                 <div class="card-produto">
-                    <img src="https://static.nike.com/a/images/t_PDP_1280_v1/f_auto,q_auto:eco/7c3b2b4e-7e3f-4b5a-9c1e-8d0f1e2a3b4c/camiseta-de-futebol-dri-fit-masculina-7bX5wF.jpg" alt="Camiseta Nike Dri-Fit">
+                    <img src="https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?q=80&w=500&auto=format&fit=crop" alt="Camiseta Nike Dri-Fit">
                     <div class="info-produto">
                         <h3>Camiseta Nike Dri-Fit</h3>
                         <p class="preco">R$ 149,00</p>
@@ -93,9 +98,9 @@
                     </div>
                 </div>
 
-                <!-- Produto 5 -->
+                <!-- Roupa 2 (Moletom) -->
                 <div class="card-produto">
-                    <img src="https://static.nike.com/a/images/t_PDP_1280_v1/f_auto,q_auto:eco/9e7e5f5a-4b2c-4d3e-8f1a-6c5d4b3a2e1f/moletom-com-capuz-sportswear-club-fleece-masculino-5hG7bK.jpg" alt="Moletom Sportswear">
+                    <img src="https://images.unsplash.com/photo-1556821840-3a63f95609a7?q=80&w=500&auto=format&fit=crop" alt="Moletom Sportswear">
                     <div class="info-produto">
                         <h3>Moletom Sportswear</h3>
                         <p class="preco">R$ 299,00</p>
@@ -103,9 +108,9 @@
                     </div>
                 </div>
 
-                <!-- Produto 6 -->
+                <!-- Roupa 3 (Bermuda) -->
                 <div class="card-produto">
-                    <img src="https://static.nike.com/a/images/t_PDP_1280_v1/f_auto,q_auto:eco/1a2b3c4d-5e6f-7a8b-9c0d-1e2f3a4b5c6d/bermuda-de-corrida-dri-fit-challenger-masculina-8kL2mN.jpg" alt="Bermuda de Corrida">
+                    <img src="https://images.unsplash.com/photo-1591195853828-11db59a44f6b?q=80&w=500&auto=format&fit=crop" alt="Bermuda de Corrida">
                     <div class="info-produto">
                         <h3>Bermuda de Corrida</h3>
                         <p class="preco">R$ 189,00</p>
@@ -119,7 +124,6 @@
         <div class="carrinho-area">
             <h2>Carrinho 🛒</h2>
             
-            <!-- Onde os itens vão aparecer -->
             <div id="lista-carrinho">
                 <p class="carrinho-vazio">Seu carrinho está vazio.</p>
             </div>
@@ -129,52 +133,43 @@
                 <span id="valor-total">R$ 0,00</span>
             </div>
 
-            <!-- Botão que envia os dados para o pagamento -->
             <button class="btn-finalizar" onclick="irParaPagamento()">Finalizar Compra</button>
         </div>
     </div>
 
     <script>
-        // Variável que guarda os itens do carrinho
         let carrinho = [];
 
-        // Função para adicionar item
         function adicionarAoCarrinho(nome, preco) {
-            // Verifica se o item já existe no carrinho
             const itemExistente = carrinho.find(item => item.nome === nome);
-
             if (itemExistente) {
-                itemExistente.quantidade += 1; // Se existe, só aumenta a quantidade
+                itemExistente.quantidade += 1;
             } else {
-                carrinho.push({ nome: nome, preco: preco, quantidade: 1 }); // Se não, adiciona novo
+                carrinho.push({ nome: nome, preco: preco, quantidade: 1 });
             }
             atualizarCarrinho();
         }
 
-        // Função para alterar a quantidade (+ ou -)
         function alterarQuantidade(nome, delta) {
             const item = carrinho.find(item => item.nome === nome);
             if (item) {
                 item.quantidade += delta;
                 if (item.quantidade <= 0) {
-                    // Se a quantidade for 0, remove o item
                     carrinho = carrinho.filter(i => i.nome !== nome);
                 }
             }
             atualizarCarrinho();
         }
 
-        // Função para remover o item inteiro
         function removerItem(nome) {
             carrinho = carrinho.filter(item => item.nome !== nome);
             atualizarCarrinho();
         }
 
-        // Função que redesenha o carrinho na tela
         function atualizarCarrinho() {
             const lista = document.getElementById('lista-carrinho');
             const totalElemento = document.getElementById('valor-total');
-            lista.innerHTML = ''; // Limpa a lista
+            lista.innerHTML = '';
 
             if (carrinho.length === 0) {
                 lista.innerHTML = '<p class="carrinho-vazio">Seu carrinho está vazio.</p>';
@@ -183,10 +178,8 @@
             }
 
             let total = 0;
-
             carrinho.forEach(item => {
                 total += item.preco * item.quantidade;
-                
                 const div = document.createElement('div');
                 div.className = 'item-carrinho';
                 div.innerHTML = `
@@ -207,15 +200,12 @@
             totalElemento.innerText = `R$ ${total.toFixed(2).replace('.', ',')}`;
         }
 
-        // Função para ir para o pagamento salvando os dados
         function irParaPagamento() {
             if (carrinho.length === 0) {
                 alert("Seu carrinho está vazio! Adicione algum produto antes de finalizar.");
                 return;
             }
-            // Salva o carrinho no navegador para a página de pagamento ler
             localStorage.setItem('carrinhoSalvo', JSON.stringify(carrinho));
-            // Redireciona para a página de pagamento
             window.location.href = "pagamento.html";
         }
     </script>
