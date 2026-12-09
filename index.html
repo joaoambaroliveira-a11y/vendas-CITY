@@ -3,136 +3,25 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Checkout - Produtos Premium</title>
+    <title>Checkout - Loja de Roupas</title>
     <style>
-        /* --- ESTILOS CSS --- */
-        body { 
-            font-family: Arial, sans-serif; 
-            background-color: #f4f4f4; 
-            display: flex; 
-            justify-content: center; 
-            align-items: center; 
-            min-height: 100vh; 
-            margin: 0; 
-            padding: 20px; 
-            box-sizing: border-box; 
-        }
-        .payment-container { 
-            background-color: #fff; 
-            padding: 30px; 
-            border-radius: 12px; 
-            box-shadow: 0 4px 15px rgba(0,0,0,0.1); 
-            width: 100%; 
-            max-width: 400px; 
-        }
-        .payment-container h2 { 
-            margin-top: 0; 
-            color: #333; 
-            text-align: center; 
-            margin-bottom: 10px; 
-        }
-        .subtitulo { 
-            text-align: center; 
-            color: #666; 
-            font-size: 14px; 
-            margin-top: 0; 
-            margin-bottom: 25px; 
-        }
-        .payment-methods { 
-            display: flex; 
-            flex-direction: column; 
-            gap: 15px; 
-        }
-        .payment-methods input[type="radio"] { 
-            display: none; 
-        }
-        .payment-option { 
-            display: flex; 
-            align-items: center; 
-            padding: 15px; 
-            border: 2px solid #e0e0e0; 
-            border-radius: 8px; 
-            cursor: pointer; 
-            transition: all 0.3s ease; 
-            font-weight: bold; 
-            color: #333; 
-            background-color: #fff; 
-        }
-        .payment-option:hover { 
-            border-color: #00c853; 
-            background-color: #f9f9f9; 
-        }
-        .payment-option .icon { 
-            width: 30px; 
-            height: 30px; 
-            margin-right: 15px; 
-            display: flex; 
-            justify-content: center; 
-            align-items: center; 
-            font-size: 22px; 
-        }
-        input[type="radio"]:checked + .payment-option { 
-            border-color: #00c853; 
-            background-color: #e8f5e9; 
-            color: #00c853; 
-        }
-        .payment-details { 
-            display: none; 
-            padding: 15px; 
-            background-color: #f9f9f9; 
-            border-radius: 8px; 
-            margin-top: -5px; 
-            margin-bottom: 5px; 
-            border: 1px solid #eee; 
-            font-size: 14px; 
-            color: #555; 
-            line-height: 1.4; 
-        }
-        .payment-details p { 
-            margin: 0; 
-        }
-        #pix:checked ~ #details-pix, 
-        #credito:checked ~ #details-credito, 
-        #debito:checked ~ #details-debito, 
-        #boleto:checked ~ #details-boleto, 
-        #dinheiro:checked ~ #details-dinheiro { 
-            display: block; 
-        }
-        .btn-finalizar { 
-            width: 100%; 
-            padding: 15px; 
-            background-color: #00c853; 
-            color: white; 
-            border: none; 
-            border-radius: 8px; 
-            font-size: 16px; 
-            font-weight: bold; 
-            cursor: pointer; 
-            margin-top: 25px; 
-            transition: background-color 0.3s; 
-            font-family: inherit; 
-        }
-        .btn-finalizar:hover { 
-            background-color: #00a344; 
-        }
-        .link-voltar { 
-            display: block; 
-            text-align: center; 
-            margin-top: 20px; 
-            color: #666; 
-            text-decoration: none; 
-            font-size: 14px; 
-            transition: color 0.3s; 
-            background: none; 
-            border: none; 
-            width: 100%; 
-            cursor: pointer; 
-            font-family: inherit; 
-        }
-        .link-voltar:hover { 
-            color: #333; 
-            text-decoration: underline; 
-        }
+        body { font-family: Arial, sans-serif; background-color: #f4f4f4; display: flex; justify-content: center; align-items: center; min-height: 100vh; margin: 0; padding: 20px; box-sizing: border-box; }
+        .payment-container { background-color: #fff; padding: 30px; border-radius: 12px; box-shadow: 0 4px 15px rgba(0,0,0,0.1); width: 100%; max-width: 400px; }
+        .payment-container h2 { margin-top: 0; color: #333; text-align: center; margin-bottom: 10px; }
+        .subtitulo { text-align: center; color: #666; font-size: 14px; margin-top: 0; margin-bottom: 25px; }
+        .payment-methods { display: flex; flex-direction: column; gap: 15px; }
+        .payment-methods input[type="radio"] { display: none; }
+        .payment-option { display: flex; align-items: center; padding: 15px; border: 2px solid #e0e0e0; border-radius: 8px; cursor: pointer; transition: all 0.3s ease; font-weight: bold; color: #333; background-color: #fff; }
+        .payment-option:hover { border-color: #00c853; background-color: #f9f9f9; }
+        .payment-option .icon { width: 30px; height: 30px; margin-right: 15px; display: flex; justify-content: center; align-items: center; font-size: 22px; }
+        input[type="radio"]:checked + .payment-option { border-color: #00c853; background-color: #e8f5e9; color: #00c853; }
+        .payment-details { display: none; padding: 15px; background-color: #f9f9f9; border-radius: 8px; margin-top: -5px; margin-bottom: 5px; border: 1px solid #eee; font-size: 14px; color: #555; line-height: 1.4; }
+        .payment-details p { margin: 0; }
+        #pix:checked ~ #details-pix, #credito:checked ~ #details-credito, #debito:checked ~ #details-debito, #boleto:checked ~ #details-boleto, #dinheiro:checked ~ #details-dinheiro { display: block; }
+        .btn-finalizar { width: 100%; padding: 15px; background-color: #00c853; color: white; border: none; border-radius: 8px; font-size: 16px; font-weight: bold; cursor: pointer; margin-top: 25px; transition: background-color 0.3s; font-family: inherit; }
+        .btn-finalizar:hover { background-color: #00a344; }
+        .link-voltar { display: block; text-align: center; margin-top: 20px; color: #666; text-decoration: none; font-size: 14px; transition: color 0.3s; background: none; border: none; width: 100%; cursor: pointer; font-family: inherit; }
+        .link-voltar:hover { color: #333; text-decoration: underline; }
     </style>
 </head>
 <body>
@@ -169,18 +58,27 @@
 
     <script>
         // =====================================================================
-        // AQUI ESTÁ A CORREÇÃO DO ERRO 404:
-        // Usando a barra "/" o navegador sempre vai para a raiz do seu site no GitHub.
-        // Se o seu site for "seunome.github.io/nome-do-repositorio/", a barra "/"
-        // vai levar direto para o index.html principal.
+        // ⚠️ ESCOLHA UMA DAS OPÇÕES ABAIXO E APAGUE AS OUTRAS:
         // =====================================================================
-        
+
+        // OPÇÃO 1 (A mais comum): Se o arquivo da loja se chama "index.html"
+        const URL_DA_LOJA = "index.html"; 
+
+        // OPÇÃO 2: Se o arquivo da loja tem outro nome (ex: loja.html)
+        // const URL_DA_LOJA = "loja.html"; 
+
+        // OPÇÃO 3: Se o site está no GitHub Pages e você quer voltar para a raiz
+        // const URL_DA_LOJA = "/nome-do-seu-repositorio/index.html"; 
+        // (Troque "nome-do-seu-repositorio" pelo nome real do seu repositório no GitHub)
+
+        // =====================================================================
+
         function finalizarCompra() {
-            window.location.href = "/"; // Vai para a página inicial do site
+            window.location.href = URL_DA_LOJA; 
         }
 
         function voltarLoja() {
-            window.location.href = "/"; // Vai para a página inicial do site
+            window.location.href = URL_DA_LOJA;
         }
     </script>
 
