@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Checkout - Loja de Roupas</title>
+    <title>Checkout - Produtos Premium</title>
     <style>
         /* --- ESTILOS CSS --- */
         body { 
@@ -169,21 +169,18 @@
 
     <script>
         // =====================================================================
-        // ⚠️ AQUI ESTÁ O SEGREDO PARA VOLTAR PARA A LOJA DE ROUPAS
+        // AQUI ESTÁ A CORREÇÃO DO ERRO 404:
+        // Usando a barra "/" o navegador sempre vai para a raiz do seu site no GitHub.
+        // Se o seu site for "seunome.github.io/nome-do-repositorio/", a barra "/"
+        // vai levar direto para o index.html principal.
         // =====================================================================
-        // Substitua "loja-de-roupas.html" pelo nome EXATO do arquivo da sua loja.
-        // Se o arquivo for "index.html", deixe "index.html".
-        // Se for "roupas.html", coloque "roupas.html".
         
-        const NOME_DA_LOJA = "loja-de-roupas.html"; 
-        // =====================================================================
-
         function finalizarCompra() {
-            window.location.href = NOME_DA_LOJA; 
+            window.location.href = "/"; // Vai para a página inicial do site
         }
 
         function voltarLoja() {
-            window.location.href = NOME_DA_LOJA;
+            window.location.href = "/"; // Vai para a página inicial do site
         }
     </script>
 
