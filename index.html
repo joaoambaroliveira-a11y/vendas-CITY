@@ -20,7 +20,7 @@
         #pix:checked ~ #details-pix, #credito:checked ~ #details-credito, #debito:checked ~ #details-debito, #boleto:checked ~ #details-boleto, #dinheiro:checked ~ #details-dinheiro { display: block; }
         .btn-finalizar { width: 100%; padding: 15px; background-color: #00c853; color: white; border: none; border-radius: 8px; font-size: 16px; font-weight: bold; cursor: pointer; margin-top: 25px; transition: background-color 0.3s; font-family: inherit; }
         .btn-finalizar:hover { background-color: #00a344; }
-        .link-voltar { display: block; text-align: center; margin-top: 20px; color: #666; text-decoration: none; font-size: 14px; transition: color 0.3s; }
+        .link-voltar { display: block; text-align: center; margin-top: 20px; color: #666; text-decoration: none; font-size: 14px; transition: color 0.3s; background: none; border: none; width: 100%; cursor: pointer; font-family: inherit; }
         .link-voltar:hover { color: #333; text-decoration: underline; }
     </style>
 </head>
@@ -52,25 +52,34 @@
             <div id="details-dinheiro" class="payment-details"><p>Pagamento apenas na retirada em nossa loja física ou na entrega.</p></div>
         </div>
 
+        <!-- Botão que chama a função de finalizar -->
         <button class="btn-finalizar" onclick="finalizarCompra()">Finalizar Compra</button>
-        <a href="javascript:void(0);" onclick="voltarLoja()" class="link-voltar">← Voltar para a loja</a>
+        
+        <!-- Botão/Link de Voltar -->
+        <button class="link-voltar" onclick="voltarLoja()">← Voltar para a loja</button>
     </div>
 
     <script>
-        // Função para o botão VERDE (Finalizar)
+        // =====================================================================
+        // ⚠️ CONFIGURAÇÃO IMPORTANTE: COLOCQUE O NOME DO ARQUIVO DA SUA LOJA AQUI
+        // =====================================================================
+        // Se o arquivo da sua loja for "index.html", deixe como está.
+        // Se for "loja.html", mude para "loja.html". 
+        // Se estiver em outra pasta, coloque o caminho (ex: "../loja.html")
+        const NOME_DA_LOJA = "loja.html"; 
+        // =====================================================================
+
         function finalizarCompra() {
             const metodoSelecionado = document.querySelector('input[name="pagamento"]:checked').nextElementSibling.innerText;
             alert("Pedido realizado com sucesso!\nForma de pagamento: " + metodoSelecionado);
             
-            // USANDO HISTORY.BACK() PARA VOLTAR PARA A PÁGINA ANTERIOR
-            // Esse comando volta para a tela da loja, não importa o nome do arquivo.
-            history.back();
+            // Redireciona para a loja
+            window.location.href = NOME_DA_LOJA; 
         }
 
-        // Função para o link "Voltar para a loja"
         function voltarLoja() {
-            // USANDO HISTORY.BACK() PARA VOLTAR PARA A PÁGINA ANTERIOR
-            history.back();
+            // Redireciona para a loja
+            window.location.href = NOME_DA_LOJA;
         }
     </script>
 
