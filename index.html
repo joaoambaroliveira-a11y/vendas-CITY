@@ -3,179 +3,108 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Checkout - Produtos Premium</title>
+    <title>Loja de Tênis - Produtos Premium</title>
     <style>
-        /* Estilos básicos para a página de pagamento */
-        body {
-            font-family: Arial, sans-serif;
-            background-color: #f4f4f4;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            min-height: 100vh;
-            margin: 0;
-        }
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: Arial, sans-serif; }
+        body { background-color: #f4f4f4; padding: 20px; }
+        .container { max-width: 1200px; margin: 0 auto; display: flex; gap: 20px; align-items: flex-start; }
+        
+        /* Área de Produtos */
+        .produtos-area { flex: 1; }
+        .header-loja { display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; }
+        .header-loja h1 { font-size: 28px; color: #111; }
+        .header-loja p { color: #666; }
+        
+        .grid-produtos { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 20px; }
+        .card-produto { background: #fff; border-radius: 12px; overflow: hidden; box-shadow: 0 4px 10px rgba(0,0,0,0.05); display: flex; flex-direction: column; }
+        .card-produto img { width: 100%; height: 200px; object-fit: cover; background-color: #eee; }
+        .info-produto { padding: 15px; text-align: center; display: flex; flex-direction: column; flex: 1; justify-content: space-between; }
+        .info-produto h3 { font-size: 16px; color: #111; margin-bottom: 5px; }
+        .info-produto .preco { color: #666; font-size: 14px; margin-bottom: 15px; }
+        .btn-adicionar { background: #111; color: #fff; border: none; padding: 12px; border-radius: 8px; font-weight: bold; cursor: pointer; transition: 0.3s; width: 100%; }
+        .btn-adicionar:hover { background: #333; }
 
-        .payment-container {
-            background-color: #fff;
-            padding: 30px;
-            border-radius: 12px;
-            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
-            width: 100%;
-            max-width: 400px;
-        }
-
-        .payment-container h2 {
-            margin-top: 0;
-            color: #333;
-            text-align: center;
-        }
-
-        .payment-methods {
-            display: flex;
-            flex-direction: column;
-            gap: 15px;
-            margin-top: 20px;
-        }
-
-        /* Esconde o radio button padrão do navegador */
-        .payment-methods input[type="radio"] {
-            display: none;
-        }
-
-        /* Estilo do cartão de opção */
-        .payment-option {
-            display: flex;
-            align-items: center;
-            padding: 15px;
-            border: 2px solid #e0e0e0;
-            border-radius: 8px;
-            cursor: pointer;
-            transition: all 0.3s ease;
-            font-weight: bold;
-            color: #333;
-        }
-
-        .payment-option:hover {
-            border-color: #00c853; /* Verde do seu botão */
-            background-color: #f9f9f9;
-        }
-
-        /* Ícone da forma de pagamento */
-        .payment-option img, .payment-option .icon {
-            width: 30px;
-            height: 30px;
-            margin-right: 15px;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            font-size: 20px;
-        }
-
-        /* Quando o radio está selecionado, muda a borda e o fundo */
-        input[type="radio"]:checked + .payment-option {
-            border-color: #00c853;
-            background-color: #e8f5e9; /* Verde bem claro */
-            color: #00c853;
-        }
-
-        /* Área de detalhes (aparece apenas quando selecionado) */
-        .payment-details {
-            display: none;
-            padding: 15px;
-            background-color: #f9f9f9;
-            border-radius: 8px;
-            margin-top: -10px;
-            margin-bottom: 10px;
-            border: 1px solid #eee;
-            font-size: 14px;
-        }
-
-        /* Lógica para mostrar os detalhes */
-        #pix:checked ~ #details-pix,
-        #boleto:checked ~ #details-boleto,
-        #credito:checked ~ #details-credito,
-        #debito:checked ~ #details-debito,
-        #dinheiro:checked ~ #details-dinheiro {
-            display: block;
-        }
-
-        .btn-finalizar {
-            width: 100%;
-            padding: 15px;
-            background-color: #00c853;
-            color: white;
-            border: none;
-            border-radius: 8px;
-            font-size: 16px;
-            font-weight: bold;
-            cursor: pointer;
-            margin-top: 20px;
-            transition: background-color 0.3s;
-        }
-
-        .btn-finalizar:hover {
-            background-color: #00a344;
-        }
+        /* Carrinho Lateral */
+        .carrinho-area { width: 350px; background: #fff; border-radius: 12px; padding: 20px; box-shadow: 0 4px 10px rgba(0,0,0,0.05); position: sticky; top: 20px; }
+        .carrinho-area h2 { font-size: 20px; margin-bottom: 20px; display: flex; justify-content: space-between; border-bottom: 1px solid #eee; padding-bottom: 10px; }
+        .item-carrinho { display: flex; justify-content: space-between; align-items: center; margin-bottom: 15px; font-size: 14px; }
+        .item-carrinho .controles { display: flex; align-items: center; gap: 10px; border: 1px solid #ddd; padding: 2px 5px; border-radius: 5px; }
+        .item-carrinho button { background: none; border: none; cursor: pointer; font-size: 16px; color: #666; }
+        .item-carrinho .remover { color: #ff3333; cursor: pointer; font-weight: bold; }
+        .carrinho-total { display: flex; justify-content: space-between; font-weight: bold; font-size: 18px; margin: 20px 0; border-top: 1px solid #eee; padding-top: 15px; }
+        
+        .btn-finalizar { display: block; text-align: center; background: #00c853; color: #fff; text-decoration: none; padding: 15px; border-radius: 8px; font-weight: bold; font-size: 16px; transition: 0.3s; }
+        .btn-finalizar:hover { background: #00a344; }
     </style>
 </head>
 <body>
 
-    <div class="payment-container">
-        <h2>Forma de Pagamento</h2>
-        <p style="text-align:center; color:#666; font-size:14px;">Escolha como deseja pagar</p>
-
-        <div class="payment-methods">
-            
-            <!-- OPÇÃO PIX -->
-            <input type="radio" name="pagamento" id="pix" checked>
-            <label for="pix" class="payment-option">
-                <span class="icon">⚡</span> Pix (Aprovação Imediata)
-            </label>
-            <div id="details-pix" class="payment-details">
-                <p><strong>Desconto de 5%!</strong> O QR Code será gerado após clicar em finalizar.</p>
+    <div class="container">
+        <!-- Área da Loja -->
+        <div class="produtos-area">
+            <div class="header-loja">
+                <h1>Produtos Premium</h1>
+                <p>Bem-vindo, Atleta!</p>
             </div>
 
-            <!-- OPÇÃO CARTÃO DE CRÉDITO -->
-            <input type="radio" name="pagamento" id="credito">
-            <label for="credito" class="payment-option">
-                <span class="icon">💳</span> Cartão de Crédito
-            </label>
-            <div id="details-credito" class="payment-details">
-                <p>Parcele em até 6x sem juros.</p>
-                <!-- Aqui você pode adicionar inputs de cartão futuramente -->
-            </div>
+            <div class="grid-produtos">
+                <!-- Produto 1 -->
+                <div class="card-produto">
+                    <img src="https://imgnike-a.akamaihd.net/1300x1300/02261515.jpg" alt="Nike Air Sport">
+                    <div class="info-produto">
+                        <h3>Nike Air Sport</h3>
+                        <p class="preco">R$ 599,00</p>
+                        <button class="btn-adicionar">Adicionar</button>
+                    </div>
+                </div>
 
-            <!-- OPÇÃO CARTÃO DE DÉBITO -->
-            <input type="radio" name="pagamento" id="debito">
-            <label for="debito" class="payment-option">
-                <span class="icon">🏦</span> Cartão de Débito
-            </label>
-            <div id="details-debito" class="payment-details">
-                <p>Pague à vista com segurança.</p>
-            </div>
+                <!-- Produto 2 -->
+                <div class="card-produto">
+                    <img src="https://assets.adidas.com/images/h_840,f_auto,q_auto,fl_lossy,c_fill,g_auto/8d5c5c9c1b8a4e1c8e8baf2e00b2e6d5_9366/Tenis_Ultraboost_Light_Masculino_Verde_ID9681_01_standard.jpg" alt="Adidas Ultraboost">
+                    <div class="info-produto">
+                        <h3>Adidas Ultraboost</h3>
+                        <p class="preco">R$ 749,00</p>
+                        <button class="btn-adicionar">Adicionar</button>
+                    </div>
+                </div>
 
-            <!-- OPÇÃO BOLETO -->
-            <input type="radio" name="pagamento" id="boleto">
-            <label for="boleto" class="payment-option">
-                <span class="icon">📄</span> Boleto Bancário
-            </label>
-            <div id="details-boleto" class="payment-details">
-                <p>Vencimento em 2 dias úteis. Envio após confirmação.</p>
+                <!-- Produto 3 -->
+                <div class="card-produto">
+                    <img src="https://imgnike-a.akamaihd.net/1300x1300/01517415.jpg" alt="Nike Revolution 6">
+                    <div class="info-produto">
+                        <h3>Nike Revolution 6</h3>
+                        <p class="preco">R$ 349,00</p>
+                        <button class="btn-adicionar">Adicionar</button>
+                    </div>
+                </div>
             </div>
-
-            <!-- OPÇÃO DINHEIRO -->
-            <input type="radio" name="pagamento" id="dinheiro">
-            <label for="dinheiro" class="payment-option">
-                <span class="icon">💵</span> Dinheiro (Na Entrega/Retirada)
-            </label>
-            <div id="details-dinheiro" class="payment-details">
-                <p>Pagamento apenas na retirada em nossa loja física ou na entrega (consulte taxa).</p>
-            </div>
-
         </div>
 
-        <button class="btn-finalizar">Finalizar Compra</button>
+        <!-- Carrinho -->
+        <div class="carrinho-area">
+            <h2>Carrinho 🛒</h2>
+            
+            <div class="item-carrinho">
+                <div>
+                    <strong>Nike Revolution 6</strong><br>
+                    <span style="color:#666;">R$ 349,00</span>
+                </div>
+                <div class="controles">
+                    <button>-</button>
+                    <span>1</span>
+                    <button>+</button>
+                </div>
+                <span class="remover">✕</span>
+            </div>
+
+            <div class="carrinho-total">
+                <span>Total:</span>
+                <span>R$ 349,00</span>
+            </div>
+
+            <!-- BOTÃO QUE LEVA PARA O PAGAMENTO -->
+            <a href="pagamento.html" class="btn-finalizar">Finalizar Compra</a>
+        </div>
     </div>
 
 </body>
