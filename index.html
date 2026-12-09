@@ -3,44 +3,66 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Loja de Tênis - Produtos Premium</title>
+    <title>Loja Premium - Roupas e Tênis</title>
     <style>
         * { box-sizing: border-box; margin: 0; padding: 0; font-family: Arial, sans-serif; }
-        body { background-color: #f4f4f4; padding: 20px; }
+        body { background-color: #f4f4f4; padding: 20px; color: #333; }
+        
+        /* Layout Principal */
         .container { max-width: 1200px; margin: 0 auto; display: flex; gap: 20px; align-items: flex-start; }
         
         /* Área de Produtos */
         .produtos-area { flex: 1; }
         .header-loja { display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; }
-        .header-loja h1 { font-size: 28px; color: #111; }
-        .header-loja p { color: #666; }
+        .header-loja h1 { font-size: 28px; color: #111; font-weight: 900; }
+        .header-loja p { color: #666; font-size: 14px; }
         
-        .grid-produtos { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 20px; }
-        .card-produto { background: #fff; border-radius: 12px; overflow: hidden; box-shadow: 0 4px 10px rgba(0,0,0,0.05); display: flex; flex-direction: column; }
-        .card-produto img { width: 100%; height: 200px; object-fit: cover; background-color: #eee; }
+        .grid-produtos { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 20px; }
+        
+        /* Card do Produto */
+        .card-produto { background: #fff; border-radius: 12px; overflow: hidden; box-shadow: 0 4px 10px rgba(0,0,0,0.05); display: flex; flex-direction: column; transition: transform 0.2s; }
+        .card-produto:hover { transform: translateY(-5px); }
+        .card-produto img { width: 100%; height: 220px; object-fit: cover; background-color: #eee; }
+        
         .info-produto { padding: 15px; text-align: center; display: flex; flex-direction: column; flex: 1; justify-content: space-between; }
-        .info-produto h3 { font-size: 16px; color: #111; margin-bottom: 5px; }
+        .info-produto h3 { font-size: 16px; color: #111; margin-bottom: 5px; font-weight: bold; }
         .info-produto .preco { color: #666; font-size: 14px; margin-bottom: 15px; }
-        .btn-adicionar { background: #111; color: #fff; border: none; padding: 12px; border-radius: 8px; font-weight: bold; cursor: pointer; transition: 0.3s; width: 100%; }
+        
+        .btn-adicionar { background: #111; color: #fff; border: none; padding: 12px; border-radius: 8px; font-weight: bold; cursor: pointer; transition: 0.3s; width: 100%; font-size: 14px; }
         .btn-adicionar:hover { background: #333; }
 
         /* Carrinho Lateral */
-        .carrinho-area { width: 350px; background: #fff; border-radius: 12px; padding: 20px; box-shadow: 0 4px 10px rgba(0,0,0,0.05); position: sticky; top: 20px; }
+        .carrinho-area { width: 340px; background: #fff; border-radius: 12px; padding: 20px; box-shadow: 0 4px 10px rgba(0,0,0,0.05); position: sticky; top: 20px; }
         .carrinho-area h2 { font-size: 20px; margin-bottom: 20px; display: flex; justify-content: space-between; border-bottom: 1px solid #eee; padding-bottom: 10px; }
-        .item-carrinho { display: flex; justify-content: space-between; align-items: center; margin-bottom: 15px; font-size: 14px; }
-        .item-carrinho .controles { display: flex; align-items: center; gap: 10px; border: 1px solid #ddd; padding: 2px 5px; border-radius: 5px; }
-        .item-carrinho button { background: none; border: none; cursor: pointer; font-size: 16px; color: #666; }
-        .item-carrinho .remover { color: #ff3333; cursor: pointer; font-weight: bold; }
+        
+        .item-carrinho { display: flex; justify-content: space-between; align-items: center; margin-bottom: 15px; font-size: 14px; border-bottom: 1px solid #f9f9f9; padding-bottom: 10px; }
+        .item-info { flex: 1; }
+        .item-info strong { display: block; margin-bottom: 4px; }
+        .item-info span { color: #666; font-size: 13px; }
+        
+        .controles { display: flex; align-items: center; gap: 8px; border: 1px solid #ddd; padding: 2px 8px; border-radius: 5px; margin: 0 10px; }
+        .controles button { background: none; border: none; cursor: pointer; font-size: 16px; color: #666; }
+        .controles button:hover { color: #111; }
+        
+        .remover { color: #ff3333; cursor: pointer; font-weight: bold; font-size: 16px; padding: 5px; }
+        .remover:hover { color: #cc0000; }
+        
         .carrinho-total { display: flex; justify-content: space-between; font-weight: bold; font-size: 18px; margin: 20px 0; border-top: 1px solid #eee; padding-top: 15px; }
         
-        .btn-finalizar { display: block; text-align: center; background: #00c853; color: #fff; text-decoration: none; padding: 15px; border-radius: 8px; font-weight: bold; font-size: 16px; transition: 0.3s; }
+        .btn-finalizar { display: block; text-align: center; background: #00c853; color: #fff; text-decoration: none; padding: 15px; border-radius: 8px; font-weight: bold; font-size: 16px; transition: 0.3s; width: 100%; border: none; cursor: pointer; }
         .btn-finalizar:hover { background: #00a344; }
+
+        /* Responsividade para celular */
+        @media (max-width: 900px) {
+            .container { flex-direction: column; }
+            .carrinho-area { width: 100%; position: static; }
+        }
     </style>
 </head>
 <body>
 
     <div class="container">
-        <!-- Área da Loja -->
+        <!-- Área da Loja (Produtos) -->
         <div class="produtos-area">
             <div class="header-loja">
                 <h1>Produtos Premium</h1>
@@ -48,7 +70,7 @@
             </div>
 
             <div class="grid-produtos">
-                <!-- Produto 1 -->
+                <!-- Produto 1: Tênis -->
                 <div class="card-produto">
                     <img src="https://imgnike-a.akamaihd.net/1300x1300/02261515.jpg" alt="Nike Air Sport">
                     <div class="info-produto">
@@ -58,7 +80,7 @@
                     </div>
                 </div>
 
-                <!-- Produto 2 -->
+                <!-- Produto 2: Tênis -->
                 <div class="card-produto">
                     <img src="https://assets.adidas.com/images/h_840,f_auto,q_auto,fl_lossy,c_fill,g_auto/8d5c5c9c1b8a4e1c8e8baf2e00b2e6d5_9366/Tenis_Ultraboost_Light_Masculino_Verde_ID9681_01_standard.jpg" alt="Adidas Ultraboost">
                     <div class="info-produto">
@@ -68,7 +90,7 @@
                     </div>
                 </div>
 
-                <!-- Produto 3 -->
+                <!-- Produto 3: Tênis -->
                 <div class="card-produto">
                     <img src="https://imgnike-a.akamaihd.net/1300x1300/01517415.jpg" alt="Nike Revolution 6">
                     <div class="info-produto">
@@ -77,17 +99,48 @@
                         <button class="btn-adicionar">Adicionar</button>
                     </div>
                 </div>
+
+                <!-- Produto 4: Roupa (Camiseta) -->
+                <div class="card-produto">
+                    <img src="https://static.nike.com/a/images/t_PDP_1280_v1/f_auto,q_auto:eco/7c3b2b4e-7e3f-4b5a-9c1e-8d0f1e2a3b4c/camiseta-de-futebol-dri-fit-masculina-7bX5wF.jpg" alt="Camiseta Nike Dri-Fit">
+                    <div class="info-produto">
+                        <h3>Camiseta Nike Dri-Fit</h3>
+                        <p class="preco">R$ 149,00</p>
+                        <button class="btn-adicionar">Adicionar</button>
+                    </div>
+                </div>
+
+                <!-- Produto 5: Roupa (Moletom) -->
+                <div class="card-produto">
+                    <img src="https://static.nike.com/a/images/t_PDP_1280_v1/f_auto,q_auto:eco/9e7e5f5a-4b2c-4d3e-8f1a-6c5d4b3a2e1f/moletom-com-capuz-sportswear-club-fleece-masculino-5hG7bK.jpg" alt="Moletom Adidas">
+                    <div class="info-produto">
+                        <h3>Moletom Sportswear</h3>
+                        <p class="preco">R$ 299,00</p>
+                        <button class="btn-adicionar">Adicionar</button>
+                    </div>
+                </div>
+
+                <!-- Produto 6: Roupa (Bermuda) -->
+                <div class="card-produto">
+                    <img src="https://static.nike.com/a/images/t_PDP_1280_v1/f_auto,q_auto:eco/1a2b3c4d-5e6f-7a8b-9c0d-1e2f3a4b5c6d/bermuda-de-corrida-dri-fit-challenger-masculina-8kL2mN.jpg" alt="Bermuda de Corrida">
+                    <div class="info-produto">
+                        <h3>Bermuda de Corrida</h3>
+                        <p class="preco">R$ 189,00</p>
+                        <button class="btn-adicionar">Adicionar</button>
+                    </div>
+                </div>
             </div>
         </div>
 
-        <!-- Carrinho -->
+        <!-- Carrinho Lateral -->
         <div class="carrinho-area">
             <h2>Carrinho 🛒</h2>
             
+            <!-- Item Exemplo no Carrinho -->
             <div class="item-carrinho">
-                <div>
-                    <strong>Nike Revolution 6</strong><br>
-                    <span style="color:#666;">R$ 349,00</span>
+                <div class="item-info">
+                    <strong>Nike Revolution 6</strong>
+                    <span>R$ 349,00</span>
                 </div>
                 <div class="controles">
                     <button>-</button>
@@ -103,6 +156,7 @@
             </div>
 
             <!-- BOTÃO QUE LEVA PARA O PAGAMENTO -->
+            <!-- O link abaixo deve ser o nome exato do seu arquivo de pagamento -->
             <a href="pagamento.html" class="btn-finalizar">Finalizar Compra</a>
         </div>
     </div>
