@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Checkout - Loja Premium</title>
+    <style>
+        body { font-family: Arial, sans-serif; background-color: #f4f4f4; display: flex; justify-content: center; align-items: center; min-height: 100vh; margin: 0; padding: 20px; box-sizing: border-box; }
+        .container { background-color: #fff; padding: 30px; border-radius: 12px; box-shadow: 0 4px 15px rgba(0,0,0,0.1); width: 100%; max-width: 450px; }
+        h2 { margin-top: 0; color: #333; text-align: center; margin-bottom: 10px; }
+        .subtitulo { text-align: center; color: #666; font-size: 14px; margin-top: 0; margin-bottom: 25px; }
+        
+        .payment-methods { display: flex; flex-direction: column; gap: 15px; }
+        .payment-methods input[type="radio"] { display: none; }
+        .payment-option { display: flex; align-items: center; padding: 15px; border: 2px solid #e0e0e0; border-radius: 8px; cursor: pointer; transition: all 0.3s ease; font-weight: bold; color: #333; background-color: #fff; }
+        .payment-option:hover { border-color: #00c853; background-color: #f9f9f9; }
+        .payment-option .icon { width: 30px; height: 30px; margin-right: 15px; display: flex; justify-content: center; align-items: center; font-size: 22px; }
+        input[type="radio"]:checked + .payment-option { border-color: #00c853; background-color: #e8f5e9; color: #00c853; }
+        
+        .payment-details { display: none; padding: 15px; background-color: #f9f9f9; border-radius: 8px; margin-top: -5px; margin-bottom: 5px; border: 1px solid #eee; font-size: 14px; color: #555; }
+        .payment-details p { margin: 0; }
+        #pix:checked ~ #details-pix, #credito:checked ~ #details-credito, #debito:checked ~ #details-debito, #boleto:checked ~ #details-boleto { display: block; }
+        
+        .btn-finalizar { width: 100%; padding: 15px; background-color: #00c853; color: white; border: none; border-radius: 8px; font-size: 16px; font-weight: bold; cursor: pointer; margin-top: 25px; transition: background-color 0.3s; }
+        .btn-finalizar:hover { background-color: #00a344; }
+        .link-voltar { display: block; text-align: center; margin-top: 20px; color: #666; text-decoration: none; font-size: 14px; background: none; border: none; width: 100%; cursor: pointer; }
+        .link-voltar:hover { color: #333; text-decoration: underline; }
+
+        /* ESTILOS DO COMPROVANTE */
+        #tela-comprovante { display: none; text-align: center; }
+        .icone-sucesso { font-size: 50px; color: #00c853; margin-bottom: 10px; }
+        .comprovante-box { background: #f9f9f9; border: 1px dashed #ccc; padding: 20px; border-radius: 8px; margin-top: 20px; text-align: left; font-size: 14px;}
+        .comprovante-box h4 { margin-top: 0; border-bottom: 1px solid #ddd; padding-bottom: 10px; margin-bottom: 10px; text-align: center; color: #333;}
+        .comprovante-item { display: flex; justify-content: space-between; margin-bottom: 5px; }
+        .comprovante-total { display: flex; justify-content: space-between; font-weight: bold; margin-top: 15px; border-top: 1px solid #ddd; padding-top: 10px; font-size: 16px;}
+        .btn-voltar-loja { display: inline-block; margin-top: 25px; padding: 12px 25px; background: #111; color: #fff; text-decoration: none; border-radius: 8px; font-weight: bold; }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        
+        <!-- TELA 1: PAGAMENTO -->
+        <div id="tela-pagamento">
+            <h2>Forma de Pagamento</h2>
+            <p class="subtitulo">Escolha como deseja pagar</p>
+
+            <div class="payment-methods">
+                <input type="radio" name="pagamento" id="pix" checked>
+                <label for="pix" class="payment-option"><span class="icon">⚡</span> Pix (Aprovação Imediata)</label>
+                <div id="details-pix" class="payment-details"><p><strong>Desconto de 5%!</strong> O QR Code será gerado após clicar em finalizar.</p></div>
+
+                <input type="radio" name="pagamento" id="credito">
+                <label for="credito" class="payment-option"><span class="icon">💳</span> Cartão de Crédito</label>
+                <div id="details-credito" class="payment-details"><p>Parcele em até 6x sem juros.</p></div>
+
+                <input type="radio" name="pagamento" id="debito">
+                <label for="debito" class="payment-option"><span class="icon">🏦</span> Cartão de Débito</label>
+                <div id="details-debito" class="payment-details"><p>Pague à vista com segurança.</p></div>
+
+                <input type="radio" name="pagamento" id="boleto">
+                <label for="boleto" class="payment-option"><span class="icon">📄</span> Boleto Bancário</label>
+                <div id="details-boleto" class="payment-details"><p>Vencimento em 2 dias úteis.</p></div>
+            </div>
+
+            <button class="btn-finalizar" onclick="processarPagamento()">Confirmar Pagamento</button>
+            <button class="link-voltar" onclick="window.location.href='index.html'">← Voltar para a loja</button>
+        </div>
+
+        <!-- TELA 2: COMPROVANTE (Escondida inicialmente) -->
+        <div id="tela-comprovante">
+            <div class="icone-sucesso">✅</div>
+            <h2>Pagamento Aprovado!</h2>
+            <p class="subtitulo">Obrigado pela sua compra.</p>
+
+            <div class="comprovante-box">
+                <h4>COMPROVANTE DE COMPRA</h4>
+                <p style="text-align:center; font-size:12px; color:#777; margin-bottom:15px;" id="data-compra"></p>
+                <div id="lista-comprovante"></div>
+                <div class="comprovante-total">
+                    <span>Total Pago:</span>
+                    <span id="total-comprovante"></span>
+                </div>
+                <p style="margin-top:15px; font-size:12px; text-align:center;"><strong>Método:</strong> <span id="metodo-comprovante"></span></p>
+            </div>
+
+            <a href="index.html" class="btn-voltar-loja">Voltar para a Loja</a>
+        </div>
+
+    </div>
+
+    <script>
+        // Pega a data atual formatada
+        const dataAtual = new Date().toLocaleString('pt-BR');
+
+        function processarPagamento() {
+            // Pega qual método foi selecionado
+            const metodoSelecionado = document.querySelector('input[name="pagamento"]:checked').nextElementSibling.innerText.replace(/[^\w\s()]/g, '').trim();
+            
+            // Pega o carrinho que foi salvo na página anterior
+            const carrinhoSalvo = JSON.parse(localStorage.getItem('carrinhoSalvo')) || [];
+
+            if (carrinhoSalvo.length === 0) {
+                alert("Erro: Carrinho vazio. Volte para a loja.");
+                return;
+            }
+
+            // Monta o comprovante
+            const listaComprovante = document.getElementById('lista-comprovante');
+            listaComprovante.innerHTML = '';
+            let total = 0;
+
+            carrinhoSalvo.forEach(item => {
+                total += item.preco * item.quantidade;
+                const div = document.createElement('div');
+                div.className = 'comprovante-item';
+                div.innerHTML = `
+                    <span>${item.quantidade}x ${item.nome}</span>
+                    <span>R$ ${(item.preco * item.quantidade).toFixed(2).replace('.', ',')}</span>
+                `;
+                listaComprovante.appendChild(div);
+            });
+
+            // Preenche os dados do comprovante
+            document.getElementById('data-compra').innerText = `Data: ${dataAtual}`;
+            document.getElementById('total-comprovante').innerText = `R$ ${total.toFixed(2).replace('.', ',')}`;
+            document.getElementById('metodo-comprovante').innerText = metodoSelecionado;
+
+            // Esconde a tela de pagamento e mostra o comprovante
+            document.getElementById('tela-pagamento').style.display = 'none';
+            document.getElementById('tela-comprovante').style.display = 'block';
+
+            // Limpa o carrinho salvo
+            localStorage.removeItem('carrinhoSalvo');
+        }
+    </script>
+
+</body>
+</html>
