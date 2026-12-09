@@ -5,155 +5,23 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Checkout - Produtos Premium</title>
     <style>
-        /* =========================================
-           ESTILOS DA PÁGINA (CSS)
-           ========================================= */
-        body {
-            font-family: Arial, sans-serif;
-            background-color: #f4f4f4;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            min-height: 100vh;
-            margin: 0;
-            padding: 20px;
-            box-sizing: border-box;
-        }
-
-        .payment-container {
-            background-color: #fff;
-            padding: 30px;
-            border-radius: 12px;
-            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
-            width: 100%;
-            max-width: 400px;
-        }
-
-        .payment-container h2 {
-            margin-top: 0;
-            color: #333;
-            text-align: center;
-            margin-bottom: 10px;
-        }
-
-        .subtitulo {
-            text-align: center; 
-            color: #666; 
-            font-size: 14px; 
-            margin-top: 0;
-            margin-bottom: 25px;
-        }
-
-        .payment-methods {
-            display: flex;
-            flex-direction: column;
-            gap: 15px;
-        }
-
-        /* Esconde o botão de rádio padrão do navegador */
-        .payment-methods input[type="radio"] {
-            display: none;
-        }
-
-        /* Estilo de cada opção de pagamento */
-        .payment-option {
-            display: flex;
-            align-items: center;
-            padding: 15px;
-            border: 2px solid #e0e0e0;
-            border-radius: 8px;
-            cursor: pointer;
-            transition: all 0.3s ease;
-            font-weight: bold;
-            color: #333;
-            background-color: #fff;
-        }
-
-        .payment-option:hover {
-            border-color: #00c853; 
-            background-color: #f9f9f9;
-        }
-
-        /* Ícone da forma de pagamento */
-        .payment-option .icon {
-            width: 30px;
-            height: 30px;
-            margin-right: 15px;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            font-size: 22px;
-        }
-
-        /* Quando a opção está selecionada, muda a cor da borda e do fundo */
-        input[type="radio"]:checked + .payment-option {
-            border-color: #00c853;
-            background-color: #e8f5e9; 
-            color: #00c853;
-        }
-
-        /* Área de detalhes (escondida por padrão) */
-        .payment-details {
-            display: none;
-            padding: 15px;
-            background-color: #f9f9f9;
-            border-radius: 8px;
-            margin-top: -5px;
-            margin-bottom: 5px;
-            border: 1px solid #eee;
-            font-size: 14px;
-            color: #555;
-            line-height: 1.4;
-        }
-
-        .payment-details p {
-            margin: 0;
-        }
-
-        /* Lógica que faz os detalhes aparecerem quando a opção é selecionada */
-        #pix:checked ~ #details-pix,
-        #credito:checked ~ #details-credito,
-        #debito:checked ~ #details-debito,
-        #boleto:checked ~ #details-boleto,
-        #dinheiro:checked ~ #details-dinheiro {
-            display: block;
-        }
-
-        /* Botão de Finalizar */
-        .btn-finalizar {
-            width: 100%;
-            padding: 15px;
-            background-color: #00c853;
-            color: white;
-            border: none;
-            border-radius: 8px;
-            font-size: 16px;
-            font-weight: bold;
-            cursor: pointer;
-            margin-top: 25px;
-            transition: background-color 0.3s;
-            font-family: inherit;
-        }
-
-        .btn-finalizar:hover {
-            background-color: #00a344;
-        }
-
-        /* Link de voltar */
-        .link-voltar {
-            display: block;
-            text-align: center;
-            margin-top: 20px;
-            color: #666;
-            text-decoration: none;
-            font-size: 14px;
-            transition: color 0.3s;
-        }
-
-        .link-voltar:hover {
-            color: #333;
-            text-decoration: underline;
-        }
+        body { font-family: Arial, sans-serif; background-color: #f4f4f4; display: flex; justify-content: center; align-items: center; min-height: 100vh; margin: 0; padding: 20px; box-sizing: border-box; }
+        .payment-container { background-color: #fff; padding: 30px; border-radius: 12px; box-shadow: 0 4px 15px rgba(0,0,0,0.1); width: 100%; max-width: 400px; }
+        .payment-container h2 { margin-top: 0; color: #333; text-align: center; margin-bottom: 10px; }
+        .subtitulo { text-align: center; color: #666; font-size: 14px; margin-top: 0; margin-bottom: 25px; }
+        .payment-methods { display: flex; flex-direction: column; gap: 15px; }
+        .payment-methods input[type="radio"] { display: none; }
+        .payment-option { display: flex; align-items: center; padding: 15px; border: 2px solid #e0e0e0; border-radius: 8px; cursor: pointer; transition: all 0.3s ease; font-weight: bold; color: #333; background-color: #fff; }
+        .payment-option:hover { border-color: #00c853; background-color: #f9f9f9; }
+        .payment-option .icon { width: 30px; height: 30px; margin-right: 15px; display: flex; justify-content: center; align-items: center; font-size: 22px; }
+        input[type="radio"]:checked + .payment-option { border-color: #00c853; background-color: #e8f5e9; color: #00c853; }
+        .payment-details { display: none; padding: 15px; background-color: #f9f9f9; border-radius: 8px; margin-top: -5px; margin-bottom: 5px; border: 1px solid #eee; font-size: 14px; color: #555; line-height: 1.4; }
+        .payment-details p { margin: 0; }
+        #pix:checked ~ #details-pix, #credito:checked ~ #details-credito, #debito:checked ~ #details-debito, #boleto:checked ~ #details-boleto, #dinheiro:checked ~ #details-dinheiro { display: block; }
+        .btn-finalizar { width: 100%; padding: 15px; background-color: #00c853; color: white; border: none; border-radius: 8px; font-size: 16px; font-weight: bold; cursor: pointer; margin-top: 25px; transition: background-color 0.3s; font-family: inherit; }
+        .btn-finalizar:hover { background-color: #00a344; }
+        .link-voltar { display: block; text-align: center; margin-top: 20px; color: #666; text-decoration: none; font-size: 14px; transition: color 0.3s; }
+        .link-voltar:hover { color: #333; text-decoration: underline; }
     </style>
 </head>
 <body>
@@ -163,89 +31,46 @@
         <p class="subtitulo">Escolha como deseja pagar</p>
 
         <div class="payment-methods">
-            
-            <!-- OPÇÃO 1: PIX -->
             <input type="radio" name="pagamento" id="pix" checked>
-            <label for="pix" class="payment-option">
-                <span class="icon">⚡</span> Pix (Aprovação Imediata)
-            </label>
-            <div id="details-pix" class="payment-details">
-                <p><strong>Desconto de 5%!</strong> O QR Code será gerado após clicar em finalizar.</p>
-            </div>
+            <label for="pix" class="payment-option"><span class="icon">⚡</span> Pix (Aprovação Imediata)</label>
+            <div id="details-pix" class="payment-details"><p><strong>Desconto de 5%!</strong> O QR Code será gerado após clicar em finalizar.</p></div>
 
-            <!-- OPÇÃO 2: CARTÃO DE CRÉDITO -->
             <input type="radio" name="pagamento" id="credito">
-            <label for="credito" class="payment-option">
-                <span class="icon">💳</span> Cartão de Crédito
-            </label>
-            <div id="details-credito" class="payment-details">
-                <p>Parcele em até 6x sem juros.</p>
-            </div>
+            <label for="credito" class="payment-option"><span class="icon">💳</span> Cartão de Crédito</label>
+            <div id="details-credito" class="payment-details"><p>Parcele em até 6x sem juros.</p></div>
 
-            <!-- OPÇÃO 3: CARTÃO DE DÉBITO -->
             <input type="radio" name="pagamento" id="debito">
-            <label for="debito" class="payment-option">
-                <span class="icon">🏦</span> Cartão de Débito
-            </label>
-            <div id="details-debito" class="payment-details">
-                <p>Pague à vista com segurança.</p>
-            </div>
+            <label for="debito" class="payment-option"><span class="icon">🏦</span> Cartão de Débito</label>
+            <div id="details-debito" class="payment-details"><p>Pague à vista com segurança.</p></div>
 
-            <!-- OPÇÃO 4: BOLETO -->
             <input type="radio" name="pagamento" id="boleto">
-            <label for="boleto" class="payment-option">
-                <span class="icon">📄</span> Boleto Bancário
-            </label>
-            <div id="details-boleto" class="payment-details">
-                <p>Vencimento em 2 dias úteis. Envio após confirmação.</p>
-            </div>
+            <label for="boleto" class="payment-option"><span class="icon">📄</span> Boleto Bancário</label>
+            <div id="details-boleto" class="payment-details"><p>Vencimento em 2 dias úteis. Envio após confirmação.</p></div>
 
-            <!-- OPÇÃO 5: DINHEIRO -->
             <input type="radio" name="pagamento" id="dinheiro">
-            <label for="dinheiro" class="payment-option">
-                <span class="icon">💵</span> Dinheiro (Na Entrega/Retirada)
-            </label>
-            <div id="details-dinheiro" class="payment-details">
-                <p>Pagamento apenas na retirada em nossa loja física ou na entrega.</p>
-            </div>
-
+            <label for="dinheiro" class="payment-option"><span class="icon">💵</span> Dinheiro (Na Entrega/Retirada)</label>
+            <div id="details-dinheiro" class="payment-details"><p>Pagamento apenas na retirada em nossa loja física ou na entrega.</p></div>
         </div>
 
-        <!-- Botão que chama a função JavaScript -->
         <button class="btn-finalizar" onclick="finalizarCompra()">Finalizar Compra</button>
-        
-        <!-- Link para voltar caso desista -->
-        <a href="#" onclick="voltarLoja(event)" class="link-voltar">← Voltar para a loja</a>
+        <a href="javascript:void(0);" onclick="voltarLoja()" class="link-voltar">← Voltar para a loja</a>
     </div>
 
-    <!-- =========================================
-         JAVASCRIPT (Ações dos botões)
-         ========================================= -->
     <script>
-        // Função chamada quando o usuário clica em "Finalizar Compra"
+        // Função para o botão VERDE (Finalizar)
         function finalizarCompra() {
-            // 1. Descobre qual método de pagamento está selecionado
             const metodoSelecionado = document.querySelector('input[name="pagamento"]:checked').nextElementSibling.innerText;
+            alert("Pedido realizado com sucesso!\nForma de pagamento: " + metodoSelecionado);
             
-            // 2. Mostra um alerta de sucesso
-            alert("Pedido realizado com sucesso!\nForma de pagamento: " + metodoSelecionado + "\n\nVocê será redirecionado para a loja.");
-            
-            // 3. Redireciona o usuário de volta para a página da loja
-            // IMPORTANTE: Se o nome do seu arquivo de loja for diferente de "index.html", mude aqui!
-            window.location.href = "index.html"; 
+            // USANDO HISTORY.BACK() PARA VOLTAR PARA A PÁGINA ANTERIOR
+            // Esse comando volta para a tela da loja, não importa o nome do arquivo.
+            history.back();
         }
 
-        // Função chamada se o usuário clicar em "Voltar para a loja"
-        function voltarLoja(event) {
-            event.preventDefault(); // Impede o comportamento padrão do link
-            
-            // Redireciona para a loja
-            // IMPORTANTE: Se o nome do seu arquivo de loja for diferente de "index.html", mude aqui!
-            window.location.href = "index.html"; 
-            
-            // Alternativa: Se a loja for a página que o usuário acabou de sair (página anterior), 
-            // você pode usar o comando abaixo em vez da linha acima:
-            // history.back();
+        // Função para o link "Voltar para a loja"
+        function voltarLoja() {
+            // USANDO HISTORY.BACK() PARA VOLTAR PARA A PÁGINA ANTERIOR
+            history.back();
         }
     </script>
 
