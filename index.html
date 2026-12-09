@@ -1,491 +1,224 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Produtos Premium</title>
-  <style>
-    * { box-sizing: border-box; margin: 0; padding: 0; }
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Loja Premium - Roupas e Tênis</title>
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: Arial, sans-serif; }
+        body { background-color: #f4f4f4; padding: 20px; color: #333; }
+        .container { max-width: 1200px; margin: 0 auto; display: flex; gap: 20px; align-items: flex-start; }
+        .produtos-area { flex: 1; }
+        .header-loja { display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; }
+        .header-loja h1 { font-size: 28px; color: #111; font-weight: 900; }
+        
+        .grid-produtos { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 20px; }
+        .card-produto { background: #fff; border-radius: 12px; overflow: hidden; box-shadow: 0 4px 10px rgba(0,0,0,0.05); display: flex; flex-direction: column; }
+        .card-produto img { width: 100%; height: 220px; object-fit: cover; background-color: #eee; }
+        .info-produto { padding: 15px; text-align: center; display: flex; flex-direction: column; flex: 1; justify-content: space-between; }
+        .info-produto h3 { font-size: 16px; color: #111; margin-bottom: 5px; font-weight: bold; }
+        .info-produto .preco { color: #666; font-size: 14px; margin-bottom: 15px; }
+        .btn-adicionar { background: #111; color: #fff; border: none; padding: 12px; border-radius: 8px; font-weight: bold; cursor: pointer; transition: 0.3s; width: 100%; font-size: 14px; }
+        .btn-adicionar:hover { background: #333; }
 
-    body {
-      font-family: 'Segoe UI', system-ui, sans-serif;
-      background: #f4f5f7;
-      color: #111;
-      min-height: 100vh;
-      padding: 30px 20px 60px;
-    }
-
-    .header {
-      max-width: 1100px;
-      margin: 0 auto 30px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-    }
-
-    .header h1 {
-      font-size: 1.8rem;
-      font-weight: 800;
-    }
-
-    .header .user {
-      color: #6b7280;
-      font-size: 0.95rem;
-    }
-
-    .layout {
-      max-width: 1100px;
-      margin: 0 auto;
-      display: grid;
-      grid-template-columns: 1fr 280px;
-      gap: 24px;
-      align-items: start;
-    }
-
-    @media (max-width: 800px) {
-      .layout { grid-template-columns: 1fr; }
-    }
-
-    .produtos {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
-      gap: 18px;
-    }
-
-    .card {
-      background: #fff;
-      border-radius: 16px;
-      overflow: hidden;
-      box-shadow: 0 2px 12px rgba(0,0,0,0.06);
-      transition: transform 0.2s, box-shadow 0.2s;
-      display: flex;
-      flex-direction: column;
-    }
-
-    .card:hover {
-      transform: translateY(-4px);
-      box-shadow: 0 8px 24px rgba(0,0,0,0.1);
-    }
-
-    .card img {
-      width: 100%;
-      height: 180px;
-      object-fit: cover;
-      background: #eee;
-    }
-
-    .card .info {
-      padding: 16px;
-      text-align: center;
-      flex: 1;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      gap: 10px;
-    }
-
-    .card .nome {
-      font-weight: 700;
-      font-size: 0.95rem;
-    }
-
-    .card .preco {
-      color: #6b7280;
-      font-size: 0.95rem;
-    }
-
-    .card button {
-      background: #111;
-      color: #fff;
-      border: none;
-      border-radius: 8px;
-      padding: 10px;
-      font-weight: 600;
-      font-size: 0.9rem;
-      cursor: pointer;
-      transition: background 0.2s;
-    }
-
-    .card button:hover { background: #333; }
-    .card button.adicionado {
-      background: #16a34a;
-    }
-
-    /* Carrinho */
-    .carrinho {
-      background: #fff;
-      border-radius: 16px;
-      padding: 22px;
-      box-shadow: 0 2px 12px rgba(0,0,0,0.06);
-      position: sticky;
-      top: 20px;
-    }
-
-    .carrinho h2 {
-      font-size: 1.15rem;
-      margin-bottom: 14px;
-      display: flex;
-      align-items: center;
-      gap: 8px;
-    }
-
-    .carrinho hr {
-      border: none;
-      border-top: 1px solid #e5e7eb;
-      margin: 14px 0;
-    }
-
-    .lista-carrinho {
-      max-height: 280px;
-      overflow-y: auto;
-      margin-bottom: 8px;
-    }
-
-    .item-carrinho {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      font-size: 0.85rem;
-      padding: 8px 0;
-      border-bottom: 1px solid #f3f4f6;
-      gap: 8px;
-    }
-
-    .item-carrinho .nome { font-weight: 600; flex: 1; }
-    .item-carrinho .qtd {
-      display: flex;
-      align-items: center;
-      gap: 6px;
-    }
-    .item-carrinho .qtd button {
-      width: 22px; height: 22px;
-      border: 1px solid #ddd;
-      border-radius: 4px;
-      background: #f9fafb;
-      cursor: pointer;
-      font-size: 0.8rem;
-    }
-    .item-carrinho .preco { font-weight: 600; min-width: 70px; text-align: right; }
-    .item-carrinho .remover {
-      background: none; border: none;
-      color: #ef4444; cursor: pointer; font-size: 1rem;
-    }
-
-    .vazio {
-      color: #9ca3af;
-      font-size: 0.9rem;
-      text-align: center;
-      padding: 20px 0;
-    }
-
-    .total {
-      font-size: 1.05rem;
-      font-weight: 700;
-      margin-bottom: 16px;
-    }
-
-    .btn-finalizar {
-      width: 100%;
-      padding: 13px;
-      border: none;
-      border-radius: 10px;
-      background: #22c55e;
-      color: white;
-      font-weight: 700;
-      font-size: 1rem;
-      cursor: pointer;
-      transition: background 0.2s;
-    }
-
-    .btn-finalizar:hover { background: #16a34a; }
-    .btn-finalizar:disabled {
-      background: #a7f3d0;
-      cursor: not-allowed;
-    }
-
-    /* Modal comprovante */
-    .modal-fundo {
-      display: none;
-      position: fixed;
-      inset: 0;
-      background: rgba(0,0,0,0.45);
-      z-index: 100;
-      align-items: center;
-      justify-content: center;
-      padding: 20px;
-    }
-
-    .modal-fundo.ativo { display: flex; }
-
-    .comprovante {
-      background: #fff;
-      width: 100%;
-      max-width: 400px;
-      border-radius: 16px;
-      overflow: hidden;
-      box-shadow: 0 20px 50px rgba(0,0,0,0.2);
-      animation: subir 0.35s ease;
-    }
-
-    @keyframes subir {
-      from { opacity: 0; transform: translateY(24px); }
-      to   { opacity: 1; transform: translateY(0); }
-    }
-
-    .comp-topo {
-      background: linear-gradient(135deg, #22c55e, #16a34a);
-      color: white;
-      text-align: center;
-      padding: 26px 20px;
-    }
-
-    .comp-topo .check {
-      width: 56px; height: 56px;
-      background: rgba(255,255,255,0.2);
-      border-radius: 50%;
-      display: flex; align-items: center; justify-content: center;
-      font-size: 28px; margin: 0 auto 12px;
-    }
-
-    .comp-topo h2 { font-size: 1.3rem; margin-bottom: 4px; }
-    .comp-topo p { font-size: 0.9rem; opacity: 0.9; }
-
-    .comp-corpo { padding: 20px 22px; }
-    .comp-info {
-      display: flex; justify-content: space-between;
-      font-size: 0.85rem; color: #6b7280; margin-bottom: 5px;
-    }
-    .comp-info strong { color: #111; }
-    .comp-linha { border: none; border-top: 1px dashed #e5e7eb; margin: 14px 0; }
-    .comp-item {
-      display: flex; justify-content: space-between;
-      font-size: 0.9rem; margin-bottom: 10px;
-    }
-    .comp-item .nome { font-weight: 600; }
-    .comp-item .qtd { font-size: 0.8rem; color: #6b7280; }
-    .comp-total {
-      display: flex; justify-content: space-between;
-      font-size: 1.1rem; font-weight: 700;
-    }
-    .comp-total span:last-child { color: #16a34a; }
-
-    .comp-rodape { padding: 0 22px 22px; text-align: center; }
-    .comp-rodape p { font-size: 0.8rem; color: #9ca3af; margin-bottom: 14px; }
-    .comp-rodape button {
-      display: block; width: 100%; padding: 12px;
-      border: none; border-radius: 10px;
-      font-size: 0.95rem; font-weight: 600; cursor: pointer;
-      margin-bottom: 8px;
-    }
-    .btn-print { background: #111; color: white; }
-    .btn-voltar { background: transparent; color: #6b7280; border: 1px solid #e5e7eb !important; }
-  </style>
+        /* Carrinho Lateral */
+        .carrinho-area { width: 340px; background: #fff; border-radius: 12px; padding: 20px; box-shadow: 0 4px 10px rgba(0,0,0,0.05); position: sticky; top: 20px; }
+        .carrinho-area h2 { font-size: 20px; margin-bottom: 20px; display: flex; justify-content: space-between; border-bottom: 1px solid #eee; padding-bottom: 10px; }
+        .carrinho-vazio { color: #888; text-align: center; font-size: 14px; padding: 20px 0; }
+        
+        .item-carrinho { display: flex; justify-content: space-between; align-items: center; margin-bottom: 15px; font-size: 13px; border-bottom: 1px solid #f9f9f9; padding-bottom: 10px; }
+        .item-info { flex: 1; }
+        .item-info strong { display: block; margin-bottom: 4px; font-size: 14px;}
+        .item-info span { color: #666; font-weight: bold; }
+        
+        .controles { display: flex; align-items: center; gap: 8px; border: 1px solid #ddd; padding: 2px 8px; border-radius: 5px; margin: 0 10px; }
+        .controles button { background: none; border: none; cursor: pointer; font-size: 16px; color: #666; font-weight: bold; }
+        .controles button:hover { color: #111; }
+        .remover { color: #ff3333; cursor: pointer; font-weight: bold; font-size: 16px; padding: 5px; border: none; background: none;}
+        
+        .carrinho-total { display: flex; justify-content: space-between; font-weight: bold; font-size: 18px; margin: 20px 0; border-top: 1px solid #eee; padding-top: 15px; }
+        .btn-finalizar { display: block; text-align: center; background: #00c853; color: #fff; text-decoration: none; padding: 15px; border-radius: 8px; font-weight: bold; font-size: 16px; transition: 0.3s; width: 100%; border: none; cursor: pointer; }
+        .btn-finalizar:hover { background: #00a344; }
+        
+        @media (max-width: 900px) { .container { flex-direction: column; } .carrinho-area { width: 100%; position: static; } }
+    </style>
 </head>
 <body>
 
-  <div class="header">
-    <h1>Produtos Premium</h1>
-    <div class="user">Bem-vindo, Atleta!</div>
-  </div>
+    <div class="container">
+        <div class="produtos-area">
+            <div class="header-loja">
+                <h1>Produtos Premium</h1>
+                <p>Bem-vindo, Atleta!</p>
+            </div>
 
-  <div class="layout">
-    <!-- Lista de produtos -->
-    <div class="produtos" id="produtos"></div>
+            <div class="grid-produtos">
+                <!-- Produto 1 -->
+                <div class="card-produto">
+                    <img src="https://imgnike-a.akamaihd.net/1300x1300/02261515.jpg" alt="Nike Air Sport">
+                    <div class="info-produto">
+                        <h3>Nike Air Sport</h3>
+                        <p class="preco">R$ 599,00</p>
+                        <button class="btn-adicionar" onclick="adicionarAoCarrinho('Nike Air Sport', 599.00)">Adicionar</button>
+                    </div>
+                </div>
 
-    <!-- Carrinho -->
-    <aside class="carrinho">
-      <h2>Carrinho 🛒</h2>
-      <hr>
-      <div class="lista-carrinho" id="lista-carrinho">
-        <p class="vazio">Seu carrinho está vazio</p>
-      </div>
-      <hr>
-      <div class="total">Total: R$ <span id="total">0,00</span></div>
-      <button class="btn-finalizar" id="btn-finalizar" disabled onclick="finalizarCompra()">
-        Finalizar Compra
-      </button>
-    </aside>
-  </div>
+                <!-- Produto 2 -->
+                <div class="card-produto">
+                    <img src="https://assets.adidas.com/images/h_840,f_auto,q_auto,fl_lossy,c_fill,g_auto/8d5c5c9c1b8a4e1c8e8baf2e00b2e6d5_9366/Tenis_Ultraboost_Light_Masculino_Verde_ID9681_01_standard.jpg" alt="Adidas Ultraboost">
+                    <div class="info-produto">
+                        <h3>Adidas Ultraboost</h3>
+                        <p class="preco">R$ 749,00</p>
+                        <button class="btn-adicionar" onclick="adicionarAoCarrinho('Adidas Ultraboost', 749.00)">Adicionar</button>
+                    </div>
+                </div>
 
-  <!-- Modal Comprovante -->
-  <div class="modal-fundo" id="modal">
-    <div class="comprovante">
-      <div class="comp-topo">
-        <div class="check">✓</div>
-        <h2>Compra realizada!</h2>
-        <p>Obrigado pela sua compra, Atleta</p>
-      </div>
-      <div class="comp-corpo" id="comp-corpo"></div>
-      <div class="comp-rodape">
-        <p>Guarde este comprovante para eventual troca ou garantia.</p>
-        <button class="btn-print" onclick="window.print()">Imprimir Comprovante</button>
-        <button class="btn-voltar" onclick="voltarLoja()">Voltar à Loja</button>
-      </div>
+                <!-- Produto 3 -->
+                <div class="card-produto">
+                    <img src="https://imgnike-a.akamaihd.net/1300x1300/01517415.jpg" alt="Nike Revolution 6">
+                    <div class="info-produto">
+                        <h3>Nike Revolution 6</h3>
+                        <p class="preco">R$ 349,00</p>
+                        <button class="btn-adicionar" onclick="adicionarAoCarrinho('Nike Revolution 6', 349.00)">Adicionar</button>
+                    </div>
+                </div>
+
+                <!-- Produto 4 -->
+                <div class="card-produto">
+                    <img src="https://static.nike.com/a/images/t_PDP_1280_v1/f_auto,q_auto:eco/7c3b2b4e-7e3f-4b5a-9c1e-8d0f1e2a3b4c/camiseta-de-futebol-dri-fit-masculina-7bX5wF.jpg" alt="Camiseta Nike Dri-Fit">
+                    <div class="info-produto">
+                        <h3>Camiseta Nike Dri-Fit</h3>
+                        <p class="preco">R$ 149,00</p>
+                        <button class="btn-adicionar" onclick="adicionarAoCarrinho('Camiseta Nike Dri-Fit', 149.00)">Adicionar</button>
+                    </div>
+                </div>
+
+                <!-- Produto 5 -->
+                <div class="card-produto">
+                    <img src="https://static.nike.com/a/images/t_PDP_1280_v1/f_auto,q_auto:eco/9e7e5f5a-4b2c-4d3e-8f1a-6c5d4b3a2e1f/moletom-com-capuz-sportswear-club-fleece-masculino-5hG7bK.jpg" alt="Moletom Sportswear">
+                    <div class="info-produto">
+                        <h3>Moletom Sportswear</h3>
+                        <p class="preco">R$ 299,00</p>
+                        <button class="btn-adicionar" onclick="adicionarAoCarrinho('Moletom Sportswear', 299.00)">Adicionar</button>
+                    </div>
+                </div>
+
+                <!-- Produto 6 -->
+                <div class="card-produto">
+                    <img src="https://static.nike.com/a/images/t_PDP_1280_v1/f_auto,q_auto:eco/1a2b3c4d-5e6f-7a8b-9c0d-1e2f3a4b5c6d/bermuda-de-corrida-dri-fit-challenger-masculina-8kL2mN.jpg" alt="Bermuda de Corrida">
+                    <div class="info-produto">
+                        <h3>Bermuda de Corrida</h3>
+                        <p class="preco">R$ 189,00</p>
+                        <button class="btn-adicionar" onclick="adicionarAoCarrinho('Bermuda de Corrida', 189.00)">Adicionar</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Carrinho Lateral -->
+        <div class="carrinho-area">
+            <h2>Carrinho 🛒</h2>
+            
+            <!-- Onde os itens vão aparecer -->
+            <div id="lista-carrinho">
+                <p class="carrinho-vazio">Seu carrinho está vazio.</p>
+            </div>
+
+            <div class="carrinho-total">
+                <span>Total:</span>
+                <span id="valor-total">R$ 0,00</span>
+            </div>
+
+            <!-- Botão que envia os dados para o pagamento -->
+            <button class="btn-finalizar" onclick="irParaPagamento()">Finalizar Compra</button>
+        </div>
     </div>
-  </div>
 
-  <script>
-    // ====== PRODUTOS ======
-    const produtos = [
-      // Tênis
-      { id: 1,  nome: "Nike Air Sport",       preco: 599.00, img: "https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=400&h=400&fit=crop" },
-      { id: 2,  nome: "Adidas Ultraboost",    preco: 749.00, img: "https://images.unsplash.com/photo-1606107557195-0e29a4b5b4aa?w=400&h=400&fit=crop" },
-      { id: 3,  nome: "Nike Revolution 6",    preco: 349.00, img: "https://images.unsplash.com/photo-1600185365483-26d7a4cc7519?w=400&h=400&fit=crop" },
-      { id: 4,  nome: "Puma RS-X",            preco: 429.00, img: "https://images.unsplash.com/photo-1608231387042-66d1773070a5?w=400&h=400&fit=crop" },
-      { id: 5,  nome: "Olympikus Corre 3",    preco: 279.00, img: "https://images.unsplash.com/photo-1595950653106-6c9ebd627d98?w=400&h=400&fit=crop" },
-      { id: 6,  nome: "Mizuno Wave Rider",    preco: 689.00, img: "https://images.unsplash.com/photo-1539185441755-769473a23570?w=400&h=400&fit=crop" },
+    <script>
+        // Variável que guarda os itens do carrinho
+        let carrinho = [];
 
-      // Roupas
-      { id: 7,  nome: "Blusa Adidas 3S",      preco: 249.00, img: "https://images.unsplash.com/photo-1556906781-9a412961c28c?w=400&h=400&fit=crop" },
-      { id: 8,  nome: "Moletom Mizuno Pro",   preco: 380.00, img: "https://images.unsplash.com/photo-1556821840-3a63f95609a7?w=400&h=400&fit=crop" },
-      { id: 9,  nome: "Camiseta Nike Dri-FIT",preco: 159.00, img: "https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?w=400&h=400&fit=crop" },
-      { id: 10, nome: "Jaqueta Puma Essentials", preco: 329.00, img: "https://images.unsplash.com/photo-1591047139829-d91aecb6caea?w=400&h=400&fit=crop" },
-      { id: 11, nome: "Calça Legging Adidas", preco: 199.00, img: "https://images.unsplash.com/photo-1506629082955-511b1aa78283?w=400&h=400&fit=crop" },
-      { id: 12, nome: "Regata Under Armour",  preco: 129.00, img: "https://images.unsplash.com/photo-1576566588028-4147f3842f27?w=400&h=400&fit=crop" },
-      { id: 13, nome: "Shorts Nike Running",  preco: 149.00, img: "https://images.unsplash.com/photo-1591195853828-11db59a44f6b?w=400&h=400&fit=crop" },
-      { id: 14, nome: "Moletom Nike Club",    preco: 299.00, img: "https://images.unsplash.com/photo-1620799140408-edc6dcb6d633?w=400&h=400&fit=crop" },
-      { id: 15, nome: "Camisa Polo Lacoste",  preco: 399.00, img: "https://images.unsplash.com/photo-1586790170083-2f9ceadc561d?w=400&h=400&fit=crop" },
-    ];
+        // Função para adicionar item
+        function adicionarAoCarrinho(nome, preco) {
+            // Verifica se o item já existe no carrinho
+            const itemExistente = carrinho.find(item => item.nome === nome);
 
-    let carrinho = [];
+            if (itemExistente) {
+                itemExistente.quantidade += 1; // Se existe, só aumenta a quantidade
+            } else {
+                carrinho.push({ nome: nome, preco: preco, quantidade: 1 }); // Se não, adiciona novo
+            }
+            atualizarCarrinho();
+        }
 
-    // Renderiza produtos
-    function renderProdutos() {
-      const container = document.getElementById('produtos');
-      container.innerHTML = produtos.map(p => `
-        <div class="card">
-          <img src="${p.img}" alt="${p.nome}" loading="lazy">
-          <div class="info">
-            <div>
-              <div class="nome">${p.nome}</div>
-              <div class="preco">R$ ${p.preco.toFixed(2).replace('.', ',')}</div>
-            </div>
-            <button id="btn-${p.id}" onclick="adicionar(${p.id})">Adicionar</button>
-          </div>
-        </div>
-      `).join('');
-    }
+        // Função para alterar a quantidade (+ ou -)
+        function alterarQuantidade(nome, delta) {
+            const item = carrinho.find(item => item.nome === nome);
+            if (item) {
+                item.quantidade += delta;
+                if (item.quantidade <= 0) {
+                    // Se a quantidade for 0, remove o item
+                    carrinho = carrinho.filter(i => i.nome !== nome);
+                }
+            }
+            atualizarCarrinho();
+        }
 
-    // Adiciona ao carrinho
-    function adicionar(id) {
-      const produto = produtos.find(p => p.id === id);
-      const item = carrinho.find(i => i.id === id);
+        // Função para remover o item inteiro
+        function removerItem(nome) {
+            carrinho = carrinho.filter(item => item.nome !== nome);
+            atualizarCarrinho();
+        }
 
-      if (item) {
-        item.qtd++;
-      } else {
-        carrinho.push({ ...produto, qtd: 1 });
-      }
+        // Função que redesenha o carrinho na tela
+        function atualizarCarrinho() {
+            const lista = document.getElementById('lista-carrinho');
+            const totalElemento = document.getElementById('valor-total');
+            lista.innerHTML = ''; // Limpa a lista
 
-      // Feedback visual
-      const btn = document.getElementById('btn-' + id);
-      btn.textContent = 'Adicionado ✓';
-      btn.classList.add('adicionado');
-      setTimeout(() => {
-        btn.textContent = 'Adicionar';
-        btn.classList.remove('adicionado');
-      }, 1000);
+            if (carrinho.length === 0) {
+                lista.innerHTML = '<p class="carrinho-vazio">Seu carrinho está vazio.</p>';
+                totalElemento.innerText = 'R$ 0,00';
+                return;
+            }
 
-      renderCarrinho();
-    }
+            let total = 0;
 
-    // Altera quantidade
-    function mudarQtd(id, delta) {
-      const item = carrinho.find(i => i.id === id);
-      if (!item) return;
-      item.qtd += delta;
-      if (item.qtd <= 0) {
-        carrinho = carrinho.filter(i => i.id !== id);
-      }
-      renderCarrinho();
-    }
+            carrinho.forEach(item => {
+                total += item.preco * item.quantidade;
+                
+                const div = document.createElement('div');
+                div.className = 'item-carrinho';
+                div.innerHTML = `
+                    <div class="item-info">
+                        <strong>${item.nome}</strong>
+                        <span>R$ ${item.preco.toFixed(2).replace('.', ',')}</span>
+                    </div>
+                    <div class="controles">
+                        <button onclick="alterarQuantidade('${item.nome}', -1)">-</button>
+                        <span>${item.quantidade}</span>
+                        <button onclick="alterarQuantidade('${item.nome}', 1)">+</button>
+                    </div>
+                    <button class="remover" onclick="removerItem('${item.nome}')">✕</button>
+                `;
+                lista.appendChild(div);
+            });
 
-    // Remove item
-    function remover(id) {
-      carrinho = carrinho.filter(i => i.id !== id);
-      renderCarrinho();
-    }
+            totalElemento.innerText = `R$ ${total.toFixed(2).replace('.', ',')}`;
+        }
 
-    // Renderiza carrinho
-    function renderCarrinho() {
-      const lista = document.getElementById('lista-carrinho');
-      const totalEl = document.getElementById('total');
-      const btnFin = document.getElementById('btn-finalizar');
+        // Função para ir para o pagamento salvando os dados
+        function irParaPagamento() {
+            if (carrinho.length === 0) {
+                alert("Seu carrinho está vazio! Adicione algum produto antes de finalizar.");
+                return;
+            }
+            // Salva o carrinho no navegador para a página de pagamento ler
+            localStorage.setItem('carrinhoSalvo', JSON.stringify(carrinho));
+            // Redireciona para a página de pagamento
+            window.location.href = "pagamento.html";
+        }
+    </script>
 
-      if (carrinho.length === 0) {
-        lista.innerHTML = '<p class="vazio">Seu carrinho está vazio</p>';
-        totalEl.textContent = '0,00';
-        btnFin.disabled = true;
-        return;
-      }
-
-      lista.innerHTML = carrinho.map(i => `
-        <div class="item-carrinho">
-          <div class="nome">${i.nome}</div>
-          <div class="qtd">
-            <button onclick="mudarQtd(${i.id}, -1)">−</button>
-            <span>${i.qtd}</span>
-            <button onclick="mudarQtd(${i.id}, 1)">+</button>
-          </div>
-          <div class="preco">R$ ${(i.preco * i.qtd).toFixed(2).replace('.', ',')}</div>
-          <button class="remover" onclick="remover(${i.id})" title="Remover">✕</button>
-        </div>
-      `).join('');
-
-      const total = carrinho.reduce((s, i) => s + i.preco * i.qtd, 0);
-      totalEl.textContent = total.toFixed(2).replace('.', ',');
-      btnFin.disabled = false;
-    }
-
-    // Finalizar compra → comprovante
-    function finalizarCompra() {
-      if (carrinho.length === 0) return;
-
-      const agora = new Date();
-      const data = agora.toLocaleDateString('pt-BR') + ' às ' + agora.toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' });
-      const pedido = '#PED-' + agora.getFullYear() + '-' + String(Math.floor(Math.random() * 9000) + 1000);
-      const total = carrinho.reduce((s, i) => s + i.preco * i.qtd, 0);
-
-      let html = `
-        <div class="comp-info"><span>Pedido</span><strong>${pedido}</strong></div>
-        <div class="comp-info"><span>Data</span><strong>${data}</strong></div>
-        <div class="comp-info"><span>Cliente</span><strong>Atleta</strong></div>
-        <hr class="comp-linha">
-      `;
-
-      carrinho.forEach(i => {
-        html += `
-          <div class="comp-item">
-            <div>
-              <div class="nome">${i.nome}</div>
-              <div class="qtd">${i.qtd}x</div>
-            </div>
-            <div>R$ ${(i.preco * i.qtd).toFixed(2).replace('.', ',')}</div>
-          </div>
-        `;
-      });
-
-      html += `
-        <hr class="comp-linha">
-        <div class="comp-total">
-          <span>Total</span>
-          <span>R$ ${total.toFixed(2).replace('.', ',')}</span>
-        </div>
-      `;
-
-      document.getElementById('comp-corpo').innerHTML = html;
-      document.getElementById('modal').classList.add('ativo');
-    }
-
-    // Voltar à loja
-    function voltarLoja() {
-      carrinho = [];
-      renderCarrinho();
-      document.getElementById('modal').classList.remove('ativo');
-    }
-
-    // Inicia
-    renderProdutos();
-  </script>
 </body>
 </html>
