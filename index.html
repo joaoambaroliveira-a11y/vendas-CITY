@@ -14,7 +14,6 @@
             align-items: center;
             min-height: 100vh;
             margin: 0;
-            padding: 20px;
         }
 
         .payment-container {
@@ -63,7 +62,7 @@
         }
 
         /* Ícone da forma de pagamento */
-        .payment-option .icon {
+        .payment-option img, .payment-option .icon {
             width: 30px;
             height: 30px;
             margin-right: 15px;
@@ -90,7 +89,6 @@
             margin-bottom: 10px;
             border: 1px solid #eee;
             font-size: 14px;
-            color: #555;
         }
 
         /* Lógica para mostrar os detalhes */
@@ -114,26 +112,10 @@
             cursor: pointer;
             margin-top: 20px;
             transition: background-color 0.3s;
-            font-family: inherit;
         }
 
         .btn-finalizar:hover {
             background-color: #00a344;
-        }
-
-        .link-voltar {
-            display: block;
-            text-align: center;
-            margin-top: 20px;
-            color: #666;
-            text-decoration: none;
-            font-size: 14px;
-            transition: color 0.3s;
-        }
-
-        .link-voltar:hover {
-            color: #333;
-            text-decoration: underline;
         }
     </style>
 </head>
@@ -141,7 +123,7 @@
 
     <div class="payment-container">
         <h2>Forma de Pagamento</h2>
-        <p style="text-align:center; color:#666; font-size:14px; margin-top: -10px;">Escolha como deseja pagar</p>
+        <p style="text-align:center; color:#666; font-size:14px;">Escolha como deseja pagar</p>
 
         <div class="payment-methods">
             
@@ -161,6 +143,7 @@
             </label>
             <div id="details-credito" class="payment-details">
                 <p>Parcele em até 6x sem juros.</p>
+                <!-- Aqui você pode adicionar inputs de cartão futuramente -->
             </div>
 
             <!-- OPÇÃO CARTÃO DE DÉBITO -->
@@ -187,32 +170,13 @@
                 <span class="icon">💵</span> Dinheiro (Na Entrega/Retirada)
             </label>
             <div id="details-dinheiro" class="payment-details">
-                <p>Pagamento apenas na retirada em nossa loja física ou na entrega.</p>
+                <p>Pagamento apenas na retirada em nossa loja física ou na entrega (consulte taxa).</p>
             </div>
 
         </div>
 
-        <!-- Botão que chama a função JavaScript -->
-        <button class="btn-finalizar" onclick="finalizarCompra()">Finalizar Compra</button>
-        
-        <!-- Link para voltar caso desista -->
-        <a href="index.html" class="link-voltar">← Voltar para a loja</a>
+        <button class="btn-finalizar">Finalizar Compra</button>
     </div>
-
-    <!-- JavaScript para redirecionar -->
-    <script>
-        function finalizarCompra() {
-            // 1. Verifica qual opção de pagamento foi selecionada (opcional, para simular)
-            const metodoSelecionado = document.querySelector('input[name="pagamento"]:checked').id;
-            
-            // 2. Simula o processamento
-            alert("Pedido realizado com sucesso via " + metodoSelecionado.toUpperCase() + "!\n\nVocê será redirecionado para a loja.");
-            
-            // 3. Redireciona de volta para a loja.
-            // ATENÇÃO: Substitua 'index.html' pelo nome exato do arquivo da sua página principal (loja).
-            window.location.href = "index.html"; 
-        }
-    </script>
 
 </body>
 </html>
