@@ -3,128 +3,301 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Checkout - Loja Premium</title>
+    <title>Loja Premium - Roupas e Tênis</title>
     <style>
-        body { font-family: Arial, sans-serif; background-color: #f4f4f4; display: flex; justify-content: center; align-items: center; min-height: 100vh; margin: 0; padding: 20px; box-sizing: border-box; }
-        .container { background-color: #fff; padding: 30px; border-radius: 12px; box-shadow: 0 4px 15px rgba(0,0,0,0.1); width: 100%; max-width: 450px; }
-        h2 { margin-top: 0; color: #333; text-align: center; margin-bottom: 10px; }
-        .subtitulo { text-align: center; color: #666; font-size: 14px; margin-top: 0; margin-bottom: 25px; }
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: Arial, sans-serif; }
+        body { background-color: #f4f4f4; padding: 20px; color: #333; }
+        .container { max-width: 1200px; margin: 0 auto; display: flex; gap: 20px; align-items: flex-start; }
+        .produtos-area { flex: 1; }
         
-        .payment-methods { display: flex; flex-direction: column; gap: 15px; }
-        .payment-methods input[type="radio"] { display: none; }
-        .payment-option { display: flex; align-items: center; padding: 15px; border: 2px solid #e0e0e0; border-radius: 8px; cursor: pointer; transition: all 0.3s ease; font-weight: bold; color: #333; background-color: #fff; }
-        .payment-option:hover { border-color: #00c853; background-color: #f9f9f9; }
-        .payment-option .icon { width: 30px; height: 30px; margin-right: 15px; display: flex; justify-content: center; align-items: center; font-size: 22px; }
-        input[type="radio"]:checked + .payment-option { border-color: #00c853; background-color: #e8f5e9; color: #00c853; }
-        
-        .payment-details { display: none; padding: 15px; background-color: #f9f9f9; border-radius: 8px; margin-top: -5px; margin-bottom: 5px; border: 1px solid #eee; font-size: 14px; color: #555; }
-        .payment-details p { margin: 0; }
-        #pix:checked ~ #details-pix, #credito:checked ~ #details-credito, #debito:checked ~ #details-debito, #boleto:checked ~ #details-boleto { display: block; }
-        
-        .btn-finalizar { width: 100%; padding: 15px; background-color: #00c853; color: white; border: none; border-radius: 8px; font-size: 16px; font-weight: bold; cursor: pointer; margin-top: 25px; transition: background-color 0.3s; }
-        .btn-finalizar:hover { background-color: #00a344; }
-        .link-voltar { display: block; text-align: center; margin-top: 20px; color: #666; text-decoration: none; font-size: 14px; background: none; border: none; width: 100%; cursor: pointer; }
-        .link-voltar:hover { color: #333; text-decoration: underline; }
+        /* Cabeçalho */
+        .header-loja { display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; }
+        .header-loja h1 { font-size: 28px; color: #111; font-weight: 900; }
+        .header-loja .user-area { display: flex; align-items: center; gap: 15px; font-size: 14px; color: #666; }
+        .btn-cadastro { background: #111; color: #fff; border: none; padding: 8px 15px; border-radius: 5px; cursor: pointer; font-weight: bold; transition: 0.3s; }
+        .btn-cadastro:hover { background: #333; }
 
-        /* COMPROVANTE */
-        #tela-comprovante { display: none; text-align: center; }
-        .icone-sucesso { font-size: 50px; color: #00c853; margin-bottom: 10px; }
-        .comprovante-box { background: #f9f9f9; border: 1px dashed #ccc; padding: 20px; border-radius: 8px; margin-top: 20px; text-align: left; font-size: 14px;}
-        .comprovante-box h4 { margin-top: 0; border-bottom: 1px solid #ddd; padding-bottom: 10px; margin-bottom: 10px; text-align: center; color: #333;}
-        .comprovante-item { display: flex; justify-content: space-between; margin-bottom: 5px; }
-        .comprovante-total { display: flex; justify-content: space-between; font-weight: bold; margin-top: 15px; border-top: 1px solid #ddd; padding-top: 10px; font-size: 16px;}
-        .btn-voltar-loja { display: inline-block; margin-top: 25px; padding: 12px 25px; background: #111; color: #fff; text-decoration: none; border-radius: 8px; font-weight: bold; }
+        /* Grid de Produtos */
+        .grid-produtos { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 20px; }
+        .card-produto { background: #fff; border-radius: 12px; overflow: hidden; box-shadow: 0 4px 10px rgba(0,0,0,0.05); display: flex; flex-direction: column; }
+        .card-produto img { width: 100%; height: 220px; object-fit: cover; background-color: #eee; }
+        .info-produto { padding: 15px; text-align: center; display: flex; flex-direction: column; flex: 1; justify-content: space-between; }
+        .info-produto h3 { font-size: 16px; color: #111; margin-bottom: 5px; font-weight: bold; }
+        .info-produto .preco { color: #666; font-size: 14px; margin-bottom: 15px; }
+        .btn-adicionar { background: #111; color: #fff; border: none; padding: 12px; border-radius: 8px; font-weight: bold; cursor: pointer; transition: 0.3s; width: 100%; font-size: 14px; }
+        .btn-adicionar:hover { background: #333; }
+
+        /* Carrinho Lateral */
+        .carrinho-area { width: 340px; background: #fff; border-radius: 12px; padding: 20px; box-shadow: 0 4px 10px rgba(0,0,0,0.05); position: sticky; top: 20px; }
+        .carrinho-area h2 { font-size: 20px; margin-bottom: 20px; display: flex; justify-content: space-between; border-bottom: 1px solid #eee; padding-bottom: 10px; }
+        .carrinho-vazio { color: #888; text-align: center; font-size: 14px; padding: 20px 0; }
+        
+        .item-carrinho { display: flex; justify-content: space-between; align-items: center; margin-bottom: 15px; font-size: 13px; border-bottom: 1px solid #f9f9f9; padding-bottom: 10px; }
+        .item-info { flex: 1; }
+        .item-info strong { display: block; margin-bottom: 4px; font-size: 14px;}
+        .item-info span { color: #666; font-weight: bold; }
+        
+        .controles { display: flex; align-items: center; gap: 8px; border: 1px solid #ddd; padding: 2px 8px; border-radius: 5px; margin: 0 10px; }
+        .controles button { background: none; border: none; cursor: pointer; font-size: 16px; color: #666; font-weight: bold; }
+        .controles button:hover { color: #111; }
+        .remover { color: #ff3333; cursor: pointer; font-weight: bold; font-size: 16px; padding: 5px; border: none; background: none;}
+        
+        .carrinho-total { display: flex; justify-content: space-between; font-weight: bold; font-size: 18px; margin: 20px 0; border-top: 1px solid #eee; padding-top: 15px; }
+        .btn-finalizar { display: block; text-align: center; background: #00c853; color: #fff; text-decoration: none; padding: 15px; border-radius: 8px; font-weight: bold; font-size: 16px; transition: 0.3s; width: 100%; border: none; cursor: pointer; }
+        .btn-finalizar:hover { background: #00a344; }
+        
+        /* --- ESTILOS DO MODAL DE CADASTRO --- */
+        .modal-overlay { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.6); z-index: 1000; justify-content: center; align-items: center; }
+        .modal-overlay.active { display: flex; }
+        .modal-box { background: #fff; padding: 30px; border-radius: 12px; width: 100%; max-width: 400px; position: relative; }
+        .modal-box h2 { margin-bottom: 20px; text-align: center; color: #111; }
+        .form-group { margin-bottom: 15px; }
+        .form-group label { display: block; margin-bottom: 5px; font-size: 14px; font-weight: bold; color: #333; }
+        .form-group input { width: 100%; padding: 12px; border: 1px solid #ccc; border-radius: 8px; font-size: 14px; }
+        .form-group input:focus { outline: none; border-color: #00c853; }
+        .btn-salvar { width: 100%; padding: 15px; background: #00c853; color: #fff; border: none; border-radius: 8px; font-size: 16px; font-weight: bold; cursor: pointer; margin-top: 10px; transition: 0.3s; }
+        .btn-salvar:hover { background: #00a344; }
+        .btn-fechar-modal { position: absolute; top: 15px; right: 15px; background: none; border: none; font-size: 20px; cursor: pointer; color: #999; }
+        .btn-fechar-modal:hover { color: #333; }
+
+        @media (max-width: 900px) { .container { flex-direction: column; } .carrinho-area { width: 100%; position: static; } }
     </style>
 </head>
 <body>
 
     <div class="container">
-        
-        <!-- TELA 1: PAGAMENTO -->
-        <div id="tela-pagamento">
-            <h2>Forma de Pagamento</h2>
-            <p class="subtitulo">Escolha como deseja pagar</p>
-
-            <div class="payment-methods">
-                <input type="radio" name="pagamento" id="pix" checked>
-                <label for="pix" class="payment-option"><span class="icon">⚡</span> Pix (Aprovação Imediata)</label>
-                <div id="details-pix" class="payment-details"><p><strong>Desconto de 5%!</strong> O QR Code será gerado após clicar em finalizar.</p></div>
-
-                <input type="radio" name="pagamento" id="credito">
-                <label for="credito" class="payment-option"><span class="icon">💳</span> Cartão de Crédito</label>
-                <div id="details-credito" class="payment-details"><p>Parcele em até 6x sem juros.</p></div>
-
-                <input type="radio" name="pagamento" id="debito">
-                <label for="debito" class="payment-option"><span class="icon">🏦</span> Cartão de Débito</label>
-                <div id="details-debito" class="payment-details"><p>Pague à vista com segurança.</p></div>
-
-                <input type="radio" name="pagamento" id="boleto">
-                <label for="boleto" class="payment-option"><span class="icon">📄</span> Boleto Bancário</label>
-                <div id="details-boleto" class="payment-details"><p>Vencimento em 2 dias úteis.</p></div>
-            </div>
-
-            <button class="btn-finalizar" onclick="processarPagamento()">Confirmar Pagamento</button>
-            <button class="link-voltar" onclick="window.location.href='index.html'">← Voltar para a loja</button>
-        </div>
-
-        <!-- TELA 2: COMPROVANTE -->
-        <div id="tela-comprovante">
-            <div class="icone-sucesso">✅</div>
-            <h2>Pagamento Aprovado!</h2>
-            <p class="subtitulo">Obrigado pela sua compra.</p>
-
-            <div class="comprovante-box">
-                <h4>COMPROVANTE DE COMPRA</h4>
-                <p style="text-align:center; font-size:12px; color:#777; margin-bottom:15px;" id="data-compra"></p>
-                <div id="lista-comprovante"></div>
-                <div class="comprovante-total">
-                    <span>Total Pago:</span>
-                    <span id="total-comprovante"></span>
+        <!-- Área dos Produtos -->
+        <div class="produtos-area">
+            <div class="header-loja">
+                <h1>Produtos Premium</h1>
+                <div class="user-area">
+                    <span id="saudacao">Bem-vindo, Atleta!</span>
+                    <button class="btn-cadastro" id="btn-abrir-cadastro" onclick="abrirModal()">Fazer Cadastro</button>
                 </div>
-                <p style="margin-top:15px; font-size:12px; text-align:center;"><strong>Método:</strong> <span id="metodo-comprovante"></span></p>
             </div>
 
-            <a href="index.html" class="btn-voltar-loja">Voltar para a Loja</a>
+            <div class="grid-produtos">
+                <!-- Tênis 1 -->
+                <div class="card-produto">
+                    <img src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?q=80&w=500&auto=format&fit=crop" alt="Nike Air Sport">
+                    <div class="info-produto">
+                        <h3>Nike Air Sport</h3>
+                        <p class="preco">R$ 599,00</p>
+                        <button class="btn-adicionar" onclick="adicionarAoCarrinho('Nike Air Sport', 599.00)">Adicionar</button>
+                    </div>
+                </div>
+
+                <!-- Tênis 2 -->
+                <div class="card-produto">
+                    <img src="https://images.unsplash.com/photo-1608231387042-66d1773070a5?q=80&w=500&auto=format&fit=crop" alt="Adidas Ultraboost">
+                    <div class="info-produto">
+                        <h3>Adidas Ultraboost</h3>
+                        <p class="preco">R$ 749,00</p>
+                        <button class="btn-adicionar" onclick="adicionarAoCarrinho('Adidas Ultraboost', 749.00)">Adicionar</button>
+                    </div>
+                </div>
+
+                <!-- Tênis 3 -->
+                <div class="card-produto">
+                    <img src="https://images.unsplash.com/photo-1595950653106-6c9ebd614d3a?q=80&w=500&auto=format&fit=crop" alt="Nike Revolution 6">
+                    <div class="info-produto">
+                        <h3>Nike Revolution 6</h3>
+                        <p class="preco">R$ 349,00</p>
+                        <button class="btn-adicionar" onclick="adicionarAoCarrinho('Nike Revolution 6', 349.00)">Adicionar</button>
+                    </div>
+                </div>
+
+                <!-- Roupa 1 (Camiseta) -->
+                <div class="card-produto">
+                    <img src="https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?q=80&w=500&auto=format&fit=crop" alt="Camiseta Nike Dri-Fit">
+                    <div class="info-produto">
+                        <h3>Camiseta Nike Dri-Fit</h3>
+                        <p class="preco">R$ 149,00</p>
+                        <button class="btn-adicionar" onclick="adicionarAoCarrinho('Camiseta Nike Dri-Fit', 149.00)">Adicionar</button>
+                    </div>
+                </div>
+
+                <!-- Roupa 2 (Moletom) -->
+                <div class="card-produto">
+                    <img src="https://images.unsplash.com/photo-1556821840-3a63f95609a7?q=80&w=500&auto=format&fit=crop" alt="Moletom Sportswear">
+                    <div class="info-produto">
+                        <h3>Moletom Sportswear</h3>
+                        <p class="preco">R$ 299,00</p>
+                        <button class="btn-adicionar" onclick="adicionarAoCarrinho('Moletom Sportswear', 299.00)">Adicionar</button>
+                    </div>
+                </div>
+
+                <!-- Roupa 3 (Bermuda) -->
+                <div class="card-produto">
+                    <img src="https://images.unsplash.com/photo-1591195853828-11db59a44f6b?q=80&w=500&auto=format&fit=crop" alt="Bermuda de Corrida">
+                    <div class="info-produto">
+                        <h3>Bermuda de Corrida</h3>
+                        <p class="preco">R$ 189,00</p>
+                        <button class="btn-adicionar" onclick="adicionarAoCarrinho('Bermuda de Corrida', 189.00)">Adicionar</button>
+                    </div>
+                </div>
+            </div>
         </div>
 
+        <!-- Carrinho Lateral -->
+        <div class="carrinho-area">
+            <h2>Carrinho 🛒</h2>
+            <div id="lista-carrinho">
+                <p class="carrinho-vazio">Seu carrinho está vazio.</p>
+            </div>
+            <div class="carrinho-total">
+                <span>Total:</span>
+                <span id="valor-total">R$ 0,00</span>
+            </div>
+            <button class="btn-finalizar" onclick="irParaPagamento()">Finalizar Compra</button>
+        </div>
+    </div>
+
+    <!-- MODAL DE CADASTRO (Escondido por padrão) -->
+    <div class="modal-overlay" id="modal-cadastro">
+        <div class="modal-box">
+            <button class="btn-fechar-modal" onclick="fecharModal()">✕</button>
+            <h2>Criar Conta</h2>
+            <form id="form-cadastro" onsubmit="salvarCadastro(event)">
+                <div class="form-group">
+                    <label for="nome">Nome Completo</label>
+                    <input type="text" id="nome" required placeholder="Ex: João Silva">
+                </div>
+                <div class="form-group">
+                    <label for="email">E-mail</label>
+                    <input type="email" id="email" required placeholder="seu@email.com">
+                </div>
+                <div class="form-group">
+                    <label for="senha">Senha</label>
+                    <input type="password" id="senha" required placeholder="Crie uma senha">
+                </div>
+                <button type="submit" class="btn-salvar">Cadastrar</button>
+            </form>
+        </div>
     </div>
 
     <script>
-        const dataAtual = new Date().toLocaleString('pt-BR');
+        // --- LÓGICA DO CARRINHO ---
+        let carrinho = [];
 
-        function processarPagamento() {
-            const metodoSelecionado = document.querySelector('input[name="pagamento"]:checked').nextElementSibling.innerText.replace(/[^\w\s()]/g, '').trim();
-            const carrinhoSalvo = JSON.parse(localStorage.getItem('carrinhoSalvo')) || [];
+        function adicionarAoCarrinho(nome, preco) {
+            const itemExistente = carrinho.find(item => item.nome === nome);
+            if (itemExistente) {
+                itemExistente.quantidade += 1;
+            } else {
+                carrinho.push({ nome: nome, preco: preco, quantidade: 1 });
+            }
+            atualizarCarrinho();
+        }
 
-            if (carrinhoSalvo.length === 0) {
-                alert("Erro: Carrinho vazio. Volte para a loja.");
+        function alterarQuantidade(nome, delta) {
+            const item = carrinho.find(item => item.nome === nome);
+            if (item) {
+                item.quantidade += delta;
+                if (item.quantidade <= 0) {
+                    carrinho = carrinho.filter(i => i.nome !== nome);
+                }
+            }
+            atualizarCarrinho();
+        }
+
+        function removerItem(nome) {
+            carrinho = carrinho.filter(item => item.nome !== nome);
+            atualizarCarrinho();
+        }
+
+        function atualizarCarrinho() {
+            const lista = document.getElementById('lista-carrinho');
+            const totalElemento = document.getElementById('valor-total');
+            lista.innerHTML = '';
+
+            if (carrinho.length === 0) {
+                lista.innerHTML = '<p class="carrinho-vazio">Seu carrinho está vazio.</p>';
+                totalElemento.innerText = 'R$ 0,00';
                 return;
             }
 
-            const listaComprovante = document.getElementById('lista-comprovante');
-            listaComprovante.innerHTML = '';
             let total = 0;
-
-            carrinhoSalvo.forEach(item => {
+            carrinho.forEach(item => {
                 total += item.preco * item.quantidade;
                 const div = document.createElement('div');
-                div.className = 'comprovante-item';
+                div.className = 'item-carrinho';
                 div.innerHTML = `
-                    <span>${item.quantidade}x ${item.nome}</span>
-                    <span>R$ ${(item.preco * item.quantidade).toFixed(2).replace('.', ',')}</span>
+                    <div class="item-info">
+                        <strong>${item.nome}</strong>
+                        <span>R$ ${item.preco.toFixed(2).replace('.', ',')}</span>
+                    </div>
+                    <div class="controles">
+                        <button onclick="alterarQuantidade('${item.nome}', -1)">-</button>
+                        <span>${item.quantidade}</span>
+                        <button onclick="alterarQuantidade('${item.nome}', 1)">+</button>
+                    </div>
+                    <button class="remover" onclick="removerItem('${item.nome}')">✕</button>
                 `;
-                listaComprovante.appendChild(div);
+                lista.appendChild(div);
             });
 
-            document.getElementById('data-compra').innerText = `Data: ${dataAtual}`;
-            document.getElementById('total-comprovante').innerText = `R$ ${total.toFixed(2).replace('.', ',')}`;
-            document.getElementById('metodo-comprovante').innerText = metodoSelecionado;
-
-            document.getElementById('tela-pagamento').style.display = 'none';
-            document.getElementById('tela-comprovante').style.display = 'block';
-
-            localStorage.removeItem('carrinhoSalvo');
+            totalElemento.innerText = `R$ ${total.toFixed(2).replace('.', ',')}`;
         }
+
+        function irParaPagamento() {
+            if (carrinho.length === 0) {
+                alert("Seu carrinho está vazio! Adicione algum produto antes de finalizar.");
+                return;
+            }
+            // Verifica se o usuário está cadastrado antes de pagar (opcional, mas recomendado)
+            const clienteSalvo = localStorage.getItem('clienteLogado');
+            if (!clienteSalvo) {
+                alert("Por favor, faça o cadastro antes de finalizar a compra!");
+                abrirModal();
+                return;
+            }
+            localStorage.setItem('carrinhoSalvo', JSON.stringify(carrinho));
+            window.location.href = "pagamento.html";
+        }
+
+        // --- LÓGICA DO CADASTRO ---
+        function abrirModal() {
+            document.getElementById('modal-cadastro').classList.add('active');
+        }
+
+        function fecharModal() {
+            document.getElementById('modal-cadastro').classList.remove('active');
+        }
+
+        function salvarCadastro(event) {
+            event.preventDefault(); // Impede a página de recarregar
+            
+            const nome = document.getElementById('nome').value;
+            const email = document.getElementById('email').value;
+
+            // Salva os dados no navegador (localStorage)
+            localStorage.setItem('clienteLogado', JSON.stringify({ nome, email }));
+
+            // Atualiza a tela
+            atualizarHeaderCliente();
+            fecharModal();
+            alert(`Cadastro realizado com sucesso, ${nome}!`);
+        }
+
+        function atualizarHeaderCliente() {
+            const clienteSalvo = localStorage.getItem('clienteLogado');
+            const saudacao = document.getElementById('saudacao');
+            const btnCadastro = document.getElementById('btn-abrir-cadastro');
+
+            if (clienteSalvo) {
+                const cliente = JSON.parse(clienteSalvo);
+                // Pega só o primeiro nome
+                const primeiroNome = cliente.nome.split(' ')[0];
+                saudacao.innerHTML = `Bem-vindo, <strong>${primeiroNome}</strong>!`;
+                btnCadastro.style.display = 'none'; // Esconde o botão de cadastro
+            }
+        }
+
+        // Executa ao carregar a página para ver se o usuário já estava logado
+        window.onload = function() {
+            atualizarHeaderCliente();
+        };
     </script>
 
 </body>
