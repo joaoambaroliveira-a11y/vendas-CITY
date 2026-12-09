@@ -5,23 +5,134 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Checkout - Produtos Premium</title>
     <style>
-        body { font-family: Arial, sans-serif; background-color: #f4f4f4; display: flex; justify-content: center; align-items: center; min-height: 100vh; margin: 0; padding: 20px; box-sizing: border-box; }
-        .payment-container { background-color: #fff; padding: 30px; border-radius: 12px; box-shadow: 0 4px 15px rgba(0,0,0,0.1); width: 100%; max-width: 400px; }
-        .payment-container h2 { margin-top: 0; color: #333; text-align: center; margin-bottom: 10px; }
-        .subtitulo { text-align: center; color: #666; font-size: 14px; margin-top: 0; margin-bottom: 25px; }
-        .payment-methods { display: flex; flex-direction: column; gap: 15px; }
-        .payment-methods input[type="radio"] { display: none; }
-        .payment-option { display: flex; align-items: center; padding: 15px; border: 2px solid #e0e0e0; border-radius: 8px; cursor: pointer; transition: all 0.3s ease; font-weight: bold; color: #333; background-color: #fff; }
-        .payment-option:hover { border-color: #00c853; background-color: #f9f9f9; }
-        .payment-option .icon { width: 30px; height: 30px; margin-right: 15px; display: flex; justify-content: center; align-items: center; font-size: 22px; }
-        input[type="radio"]:checked + .payment-option { border-color: #00c853; background-color: #e8f5e9; color: #00c853; }
-        .payment-details { display: none; padding: 15px; background-color: #f9f9f9; border-radius: 8px; margin-top: -5px; margin-bottom: 5px; border: 1px solid #eee; font-size: 14px; color: #555; line-height: 1.4; }
-        .payment-details p { margin: 0; }
-        #pix:checked ~ #details-pix, #credito:checked ~ #details-credito, #debito:checked ~ #details-debito, #boleto:checked ~ #details-boleto, #dinheiro:checked ~ #details-dinheiro { display: block; }
-        .btn-finalizar { width: 100%; padding: 15px; background-color: #00c853; color: white; border: none; border-radius: 8px; font-size: 16px; font-weight: bold; cursor: pointer; margin-top: 25px; transition: background-color 0.3s; font-family: inherit; }
-        .btn-finalizar:hover { background-color: #00a344; }
-        .link-voltar { display: block; text-align: center; margin-top: 20px; color: #666; text-decoration: none; font-size: 14px; transition: color 0.3s; background: none; border: none; width: 100%; cursor: pointer; font-family: inherit; }
-        .link-voltar:hover { color: #333; text-decoration: underline; }
+        /* --- ESTILOS CSS --- */
+        body { 
+            font-family: Arial, sans-serif; 
+            background-color: #f4f4f4; 
+            display: flex; 
+            justify-content: center; 
+            align-items: center; 
+            min-height: 100vh; 
+            margin: 0; 
+            padding: 20px; 
+            box-sizing: border-box; 
+        }
+        .payment-container { 
+            background-color: #fff; 
+            padding: 30px; 
+            border-radius: 12px; 
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1); 
+            width: 100%; 
+            max-width: 400px; 
+        }
+        .payment-container h2 { 
+            margin-top: 0; 
+            color: #333; 
+            text-align: center; 
+            margin-bottom: 10px; 
+        }
+        .subtitulo { 
+            text-align: center; 
+            color: #666; 
+            font-size: 14px; 
+            margin-top: 0; 
+            margin-bottom: 25px; 
+        }
+        .payment-methods { 
+            display: flex; 
+            flex-direction: column; 
+            gap: 15px; 
+        }
+        .payment-methods input[type="radio"] { 
+            display: none; 
+        }
+        .payment-option { 
+            display: flex; 
+            align-items: center; 
+            padding: 15px; 
+            border: 2px solid #e0e0e0; 
+            border-radius: 8px; 
+            cursor: pointer; 
+            transition: all 0.3s ease; 
+            font-weight: bold; 
+            color: #333; 
+            background-color: #fff; 
+        }
+        .payment-option:hover { 
+            border-color: #00c853; 
+            background-color: #f9f9f9; 
+        }
+        .payment-option .icon { 
+            width: 30px; 
+            height: 30px; 
+            margin-right: 15px; 
+            display: flex; 
+            justify-content: center; 
+            align-items: center; 
+            font-size: 22px; 
+        }
+        input[type="radio"]:checked + .payment-option { 
+            border-color: #00c853; 
+            background-color: #e8f5e9; 
+            color: #00c853; 
+        }
+        .payment-details { 
+            display: none; 
+            padding: 15px; 
+            background-color: #f9f9f9; 
+            border-radius: 8px; 
+            margin-top: -5px; 
+            margin-bottom: 5px; 
+            border: 1px solid #eee; 
+            font-size: 14px; 
+            color: #555; 
+            line-height: 1.4; 
+        }
+        .payment-details p { 
+            margin: 0; 
+        }
+        #pix:checked ~ #details-pix, 
+        #credito:checked ~ #details-credito, 
+        #debito:checked ~ #details-debito, 
+        #boleto:checked ~ #details-boleto, 
+        #dinheiro:checked ~ #details-dinheiro { 
+            display: block; 
+        }
+        .btn-finalizar { 
+            width: 100%; 
+            padding: 15px; 
+            background-color: #00c853; 
+            color: white; 
+            border: none; 
+            border-radius: 8px; 
+            font-size: 16px; 
+            font-weight: bold; 
+            cursor: pointer; 
+            margin-top: 25px; 
+            transition: background-color 0.3s; 
+            font-family: inherit; 
+        }
+        .btn-finalizar:hover { 
+            background-color: #00a344; 
+        }
+        .link-voltar { 
+            display: block; 
+            text-align: center; 
+            margin-top: 20px; 
+            color: #666; 
+            text-decoration: none; 
+            font-size: 14px; 
+            transition: color 0.3s; 
+            background: none; 
+            border: none; 
+            width: 100%; 
+            cursor: pointer; 
+            font-family: inherit; 
+        }
+        .link-voltar:hover { 
+            color: #333; 
+            text-decoration: underline; 
+        }
     </style>
 </head>
 <body>
@@ -52,24 +163,31 @@
             <div id="details-dinheiro" class="payment-details"><p>Pagamento apenas na retirada em nossa loja física ou na entrega.</p></div>
         </div>
 
+        <!-- BOTÃO FINALIZAR -->
         <button class="btn-finalizar" onclick="finalizarCompra()">Finalizar Compra</button>
+        
+        <!-- BOTÃO VOLTAR -->
         <button class="link-voltar" onclick="voltarLoja()">← Voltar para a loja</button>
     </div>
 
+    <!-- --- JAVASCRIPT --- -->
     <script>
         // =====================================================================
-        // ⚠️ CONFIGURAÇÃO: COLOCQUE O NOME DO ARQUIVO DA SUA LOJA AQUI
+        // ⚠️ ATENÇÃO: COLOQUE O NOME DO ARQUIVO DA SUA LOJA AQUI!
+        // Se a sua loja está no arquivo "index.html", deixe como está.
+        // Se o arquivo se chama "loja.html", mude para "loja.html".
         // =====================================================================
         const NOME_DA_LOJA = "index.html"; 
-        // =====================================================================
 
+        // Função do botão verde
         function finalizarCompra() {
-            // Redireciona direto para a loja, sem alertas
+            // Redireciona IMEDIATAMENTE para a loja
             window.location.href = NOME_DA_LOJA; 
         }
 
+        // Função do link de voltar
         function voltarLoja() {
-            // Redireciona direto para a loja, sem alertas
+            // Redireciona IMEDIATAMENTE para a loja
             window.location.href = NOME_DA_LOJA;
         }
     </script>
