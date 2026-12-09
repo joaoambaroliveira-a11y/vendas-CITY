@@ -52,33 +52,24 @@
             <div id="details-dinheiro" class="payment-details"><p>Pagamento apenas na retirada em nossa loja física ou na entrega.</p></div>
         </div>
 
-        <!-- Botão que chama a função de finalizar -->
         <button class="btn-finalizar" onclick="finalizarCompra()">Finalizar Compra</button>
-        
-        <!-- Botão/Link de Voltar -->
         <button class="link-voltar" onclick="voltarLoja()">← Voltar para a loja</button>
     </div>
 
     <script>
         // =====================================================================
-        // ⚠️ CONFIGURAÇÃO IMPORTANTE: COLOCQUE O NOME DO ARQUIVO DA SUA LOJA AQUI
+        // ⚠️ CONFIGURAÇÃO: COLOCQUE O NOME DO ARQUIVO DA SUA LOJA AQUI
         // =====================================================================
-        // Se o arquivo da sua loja for "index.html", deixe como está.
-        // Se for "loja.html", mude para "loja.html". 
-        // Se estiver em outra pasta, coloque o caminho (ex: "../loja.html")
-        const NOME_DA_LOJA = "loja.html"; 
+        const NOME_DA_LOJA = "index.html"; 
         // =====================================================================
 
         function finalizarCompra() {
-            const metodoSelecionado = document.querySelector('input[name="pagamento"]:checked').nextElementSibling.innerText;
-            alert("Pedido realizado com sucesso!\nForma de pagamento: " + metodoSelecionado);
-            
-            // Redireciona para a loja
+            // Redireciona direto para a loja, sem alertas
             window.location.href = NOME_DA_LOJA; 
         }
 
         function voltarLoja() {
-            // Redireciona para a loja
+            // Redireciona direto para a loja, sem alertas
             window.location.href = NOME_DA_LOJA;
         }
     </script>
