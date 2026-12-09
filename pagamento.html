@@ -26,7 +26,7 @@
         .link-voltar { display: block; text-align: center; margin-top: 20px; color: #666; text-decoration: none; font-size: 14px; background: none; border: none; width: 100%; cursor: pointer; }
         .link-voltar:hover { color: #333; text-decoration: underline; }
 
-        /* ESTILOS DO COMPROVANTE */
+        /* COMPROVANTE */
         #tela-comprovante { display: none; text-align: center; }
         .icone-sucesso { font-size: 50px; color: #00c853; margin-bottom: 10px; }
         .comprovante-box { background: #f9f9f9; border: 1px dashed #ccc; padding: 20px; border-radius: 8px; margin-top: 20px; text-align: left; font-size: 14px;}
@@ -67,7 +67,7 @@
             <button class="link-voltar" onclick="window.location.href='index.html'">← Voltar para a loja</button>
         </div>
 
-        <!-- TELA 2: COMPROVANTE (Escondida inicialmente) -->
+        <!-- TELA 2: COMPROVANTE -->
         <div id="tela-comprovante">
             <div class="icone-sucesso">✅</div>
             <h2>Pagamento Aprovado!</h2>
@@ -90,14 +90,10 @@
     </div>
 
     <script>
-        // Pega a data atual formatada
         const dataAtual = new Date().toLocaleString('pt-BR');
 
         function processarPagamento() {
-            // Pega qual método foi selecionado
             const metodoSelecionado = document.querySelector('input[name="pagamento"]:checked').nextElementSibling.innerText.replace(/[^\w\s()]/g, '').trim();
-            
-            // Pega o carrinho que foi salvo na página anterior
             const carrinhoSalvo = JSON.parse(localStorage.getItem('carrinhoSalvo')) || [];
 
             if (carrinhoSalvo.length === 0) {
@@ -105,7 +101,6 @@
                 return;
             }
 
-            // Monta o comprovante
             const listaComprovante = document.getElementById('lista-comprovante');
             listaComprovante.innerHTML = '';
             let total = 0;
@@ -121,16 +116,13 @@
                 listaComprovante.appendChild(div);
             });
 
-            // Preenche os dados do comprovante
             document.getElementById('data-compra').innerText = `Data: ${dataAtual}`;
             document.getElementById('total-comprovante').innerText = `R$ ${total.toFixed(2).replace('.', ',')}`;
             document.getElementById('metodo-comprovante').innerText = metodoSelecionado;
 
-            // Esconde a tela de pagamento e mostra o comprovante
             document.getElementById('tela-pagamento').style.display = 'none';
             document.getElementById('tela-comprovante').style.display = 'block';
 
-            // Limpa o carrinho salvo
             localStorage.removeItem('carrinhoSalvo');
         }
     </script>
